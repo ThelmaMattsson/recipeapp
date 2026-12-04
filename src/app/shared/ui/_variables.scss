@@ -19,6 +19,7 @@
   --spacing-xxs: 2px;
   --spacing-xs: 4px;
   --spacing-sm: 8px;
+  --spacing-md-sm: 12px;
   --spacing-md: 16px;
   --spacing-lg: 24px;
   --spacing-xl: 32px;
@@ -35,12 +36,45 @@
   --shadow-md: 0 4px 12px rgba(63, 56, 52, 0.1);
 
   /* Typography */
+  --font-size-xxs: 10px;
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-md: 16px;
   --font-size-lg: 18px;
   --font-size-xl: 24px;
   --font-size-2xl: 32px;
+}
+
+.status-badge {
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  color: var(--color-surface);
+  background-color: rgb(211, 210, 210);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xxs);
+}
+
+.text-color-default {
+  color: var(--color-text);
+}
+
+.text-color-danger {
+  color: var(--color-text-danger);
+}
+
+.text-color-success {
+  color: var(--color-success);
+}
+
+.text-color-muted {
+  color: var(--color-text-muted);
+}
+
+.font-xxs {
+  font-size: var(--font-size-xxs);
 }
 
 .font-xs {
@@ -109,6 +143,10 @@
   color: var(--color-text-danger);
 }
 
+.text-color-muted {
+  color: var(--color-text-muted);
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -133,6 +171,22 @@
   background: #ffffff;
   color: var(--color-text);
   padding: var(--spacing-xs);
+}
+
+.form-group-check {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.form-group-check label {
+  margin-left: var(--spacing-xxs);
+  font-size: var(--font-size-xs);
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+.form-group-check input {
+  margin: 0;
 }
 
 input {

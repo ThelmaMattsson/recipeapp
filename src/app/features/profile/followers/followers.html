@@ -1,0 +1,81 @@
+<div class="follow-container">
+  @if (isLoading()) {
+    <app-spinner />
+  }
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!isLoading() && !errorMessage() && profile()) {
+    <div>
+      <div class="action-buttons">
+        <app-breadcrumb></app-breadcrumb>
+        <h2 class="username-display">@{{ profile()?.username || 'User' }}</h2>
+      </div>
+
+      <div class="profile-tabs">
+        <a
+          [routerLink]="['/profile', profile()?.id, 'followers']"
+          class="profile-tab"
+          [class.active]="type() === 'followers'"
+        >
+          Followers
+        </a>
+
+        <a
+          [routerLink]="['/profile', profile()?.id, 'following']"
+          class="profile-tab"
+          [class.active]="type() === 'following'"
+        >
+          Following
+        </a>
+      </div>
+    </div>
+
+    @if (users().length === 0) {
+      <p class="text-color-muted text-center py-4">
+        @if (type() === 'followers') {
+          This user has no followers yet.
+        } @else {
+          This user isn't following anyone yet.
+        }
+      </p>
+    }
+
+    @if (users().length > 0) {
+      <div class="list-group">
+        @for (user of users(); track user.id) {
+          <div>
+            <button
+              [routerLink]="['/profile', user.id]"
+              class="follower-item d-flex align-items-center justify-content-between"
+            >
+              <div>
+                @if (user.username) {
+                  <div class="follower-username">@{{ user.username }}</div>
+                }
+                <p class="follower-display-name">
+                  {{ user.display_name || user.username || 'User' }}
+                </p>
+              </div>
+            </button>
+
+            @if (type() === 'followers' && canRemoveFollowers()) {
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                [disabled]="isRemoving()"
+                (click)="removeFollower(user.id)"
+              >
+                Remove
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

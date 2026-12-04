@@ -87,6 +87,18 @@ export class RecipeService {
     );
   }
 
+  async getLatestPublicRecipes(): Promise<Recipe[]> {
+    const { data, error } = await this.supabase.client
+      .from('recipes')
+      .select(this.recipeSelect)
+      .order('created_at', { ascending: false })
+      .limit(10);
+
+    if (error) throw error;
+
+    return (data ?? []).map((row) => this.mapRecipe(row as unknown as SupabaseRecipeRow));
+  }
+
   async createRecipe(recipe: Omit<Recipe, 'id' | 'createdAt' | 'userId'>): Promise<string> {
     const supabase = this.supabase.client;
 
@@ -350,5 +362,57 @@ export class RecipeService {
         .map((item) => item.instruction),
       createdAt: row.created_at,
     };
+  }
+
+  async searchRecipes(searchTerm: string): Promise<Recipe[]> {
+    const term = searchTerm.trim();
+
+    if (!term) return [];
+
+    const { data: titleOrDescriptionData, error: recipeError } = await this.supabase.client
+      .from('recipes')
+      .select(this.recipeSelect)
+      .or(`title.ilike.%${term}%,description.ilike.%${term}%`)
+      .order('created_at', { ascending: false })
+      .limit(50);
+
+    if (recipeError) throw recipeError;
+
+    const { data: tagData, error: tagError } = await this.supabase.client
+      .from('recipe_tags')
+      .select('recipe_id')
+      .ilike('tag', `%${term}%`);
+
+    if (tagError) throw tagError;
+
+    const tagRecipeIds = (tagData ?? []).map((row) => row.recipe_id);
+
+    let tagRecipes: Recipe[] = [];
+
+    if (tagRecipeIds.length > 0) {
+      const { data, error } = await this.supabase.client
+        .from('recipes')
+        .select(this.recipeSelect)
+        .in('id', tagRecipeIds)
+        .order('created_at', { ascending: false })
+        .limit(50);
+
+      if (error) throw error;
+
+      tagRecipes = (data ?? []).map((row) => this.mapRecipe(row as unknown as SupabaseRecipeRow));
+    }
+
+    const recipes = [
+      ...(titleOrDescriptionData ?? []).map((row) =>
+        this.mapRecipe(row as unknown as SupabaseRecipeRow),
+      ),
+      ...tagRecipes,
+    ];
+
+    const uniqueRecipes = Array.from(
+      new Map(recipes.map((recipe) => [recipe.id, recipe])).values(),
+    );
+
+    return uniqueRecipes;
   }
 }

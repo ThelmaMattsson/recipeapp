@@ -4,7 +4,7 @@
     <app-dropdown-menu>
       @if (recipeId) {
         <button
-          class="dropdown-item-button button-plain-danger"
+          class="dropdown-item-button"
           dropdown-item
           (click)="deleteRecipe(recipeId)"
           [disabled]="isDeleting()"
@@ -142,11 +142,10 @@
       <div formArrayName="ingredients">
         @for (ingredient of ingredients.controls; track ingredient) {
           <div class="ingredient-row" [formGroupName]="$index">
+            <input type="text" formControlName="name" placeholder="Product" />
             <input type="text" formControlName="amount" placeholder="Amount" />
 
             <input type="text" formControlName="unit" placeholder="Unit" />
-
-            <input type="text" formControlName="name" placeholder="Product" />
 
             <button class="button-remove" type="button" (click)="removeIngredient($index)">
               <i class="fa-solid fa-x"></i>

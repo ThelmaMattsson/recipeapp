@@ -1,0 +1,138 @@
+@if (isLoading()) {
+  <app-spinner />
+}
+
+@if (!isLoading() && profile()) {
+  <!-- Profile header -->
+  <section class="action-buttons">
+    <app-breadcrumb />
+    <h1 class="username">@{{ profile()?.username }}</h1>
+  </section>
+  <section class="profile-header">
+    <div class="profile-metadata">
+      <p class="display-name">
+        {{ profile()?.display_name || profile()?.username || 'User' }}
+      </p>
+      @if (profile()?.bio) {
+        <p class="bio">
+          {{ profile()?.bio }}
+        </p>
+      }
+    </div>
+    <div class="d-flex gap-4 my-3">
+      <a
+        [routerLink]="['/profile', profile()?.id, 'followers']"
+        class="text-decoration-none text-dark"
+      >
+        <strong>{{ followerCount() }}</strong>
+        <span class="text-muted"> Followers</span>
+      </a>
+
+      <a
+        [routerLink]="['/profile', profile()?.id, 'following']"
+        class="text-decoration-none text-dark"
+      >
+        <strong>{{ followingCount() }}</strong>
+        <span class="text-muted"> Following</span>
+      </a>
+    </div>
+
+    @if (authService.user()?.id !== profile()?.id) {
+      @if (authService.isLoggedIn()) {
+        <button
+          type="button"
+          [class.follow-btn]="!isFollowing()"
+          [class.unfollow-btn]="isFollowing()"
+          [disabled]="isFollowLoading()"
+          (click)="toggleFollow()"
+        >
+          @if (isFollowing()) {
+            Following
+          } @else {
+            Follow
+          }
+        </button>
+      } @else {
+        <p class="text-muted">Log in to follow this user.</p>
+      }
+    }
+  </section>
+
+  <!-- Public recipes -->
+  <section class="mb-5">
+    <div class="profile-tabs">
+      <button
+        type="button"
+        class="profile-tab"
+        [class.active]="activeTab() === 'recipes'"
+        (click)="activeTab.set('recipes')"
+      >
+        <i class="fa-solid fa-utensils"></i>
+      </button>
+
+      <button
+        type="button"
+        class="profile-tab"
+        [class.active]="activeTab() === 'collections'"
+        (click)="activeTab.set('collections')"
+      >
+        <i class="fa-solid fa-book"></i>
+      </button>
+    </div>
+
+    <!-- Recipes -->
+    @if (activeTab() === 'recipes') {
+      @if (recipes().length === 0) {
+        <p class="text-color-muted text-center py-4">
+          This user doesn't have any public recipes yet.
+        </p>
+      } @else {
+        <app-recipe-grid [recipes]="recipes()" />
+      }
+    }
+
+    <!-- Collections-->
+    @if (activeTab() === 'collections') {
+      @if (collections().length === 0) {
+        <p class="text-color-muted text-center py-4">
+          This user doesn´t have any public collections.
+        </p>
+      } @else {
+        <div class="row g-2 mx-1">
+          @for (collection of collections(); track collection.id) {
+            <div class="col-12 col-md-6 col-lg-4">
+              <a
+                [routerLink]="['/collections', collection.id]"
+                class="text-decoration-none text-reset"
+              >
+                <div class="card-content">
+                  <div class="title-container">
+                    <h2 class="collection-name">
+                      {{ collection.name }}
+                    </h2>
+                    @if (collection.description) {
+                      <p class="collection-description">
+                        {{ collection.description }}
+                      </p>
+                    }
+                  </div>
+                  <div class="badge-container">
+                    @if (collection.is_public) {
+                      <span class="status-badge"><i class="fa-solid fa-users"></i></span>
+                    } @else {
+                      <span class="status-badge"><i class="fa-solid fa-lock"></i></span>
+                    }
+                    <div class="recipe-count">
+                      <i class="fa-solid fa-utensils"></i>
+                      <p>{{ recipeCounts()[collection.id] ?? 0 }}</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          }
+        </div>
+      }
+    }
+  </section>
+}

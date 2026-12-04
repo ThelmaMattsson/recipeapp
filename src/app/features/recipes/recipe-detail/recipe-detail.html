@@ -13,7 +13,11 @@
               <i class="fa-solid fa-pen"></i>
               Edit recipe
             </button>
-            <button class="dropdown-item-button" dropdown-item (click)="deleteRecipe(recipe.id)">
+            <button
+              class="dropdown-item-button text-color-danger"
+              dropdown-item
+              (click)="deleteRecipe(recipe.id)"
+            >
               <i class="fa-solid fa-trash"></i>
               Delete recipe
             </button>
@@ -86,6 +90,6 @@
       }
     </div>
   } @else {
-    <p>Laddar recept...</p>
+    <app-spinner />
   }
 </section>

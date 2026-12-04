@@ -46,8 +46,8 @@ export class RecipeForm {
     this.recipeForm = this.fb.group({
       title: ['', Validators.required],
       description: [''],
-      cookingTime: [0, Validators.min(1)],
-      servings: ['', Validators.min(1)],
+      cookingTime: [0],
+      servings: [''],
       category: [''],
       tags: this.fb.array([]),
       ingredients: this.fb.array([]),

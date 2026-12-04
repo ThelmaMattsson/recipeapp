@@ -1,1 +1,191 @@
-<p>search-page works!</p>
+<div class="search-page-container">
+  <div class="form-group input-search">
+    <i class="fa-solid fa-magnifying-glass font-md"></i>
+    <input
+      id="search"
+      type="search"
+      placeholder="Search recipes, tags..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange($event)"
+    />
+  </div>
+  <div class="filter-container">
+    <button
+      type="button"
+      class="filter-button"
+      [class.filter-button-active]="activeFilter() === 'all'"
+      (click)="setFilter('all')"
+    >
+      All
+    </button>
+
+    <button
+      type="button"
+      class="filter-button"
+      [class.filter-button-active]="activeFilter() === 'recipes'"
+      (click)="setFilter('recipes')"
+    >
+      Recipes
+    </button>
+
+    <button
+      type="button"
+      class="filter-button"
+      [class.filter-button-active]="activeFilter() === 'collections'"
+      (click)="setFilter('collections')"
+    >
+      Collections
+    </button>
+
+    <button
+      type="button"
+      class="filter-button"
+      [class.filter-button-active]="activeFilter() === 'users'"
+      (click)="setFilter('users')"
+    >
+      Users
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <app-spinner />
+  }
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!isLoading() && !errorMessage()) {
+    @if (activeFilter() === 'recipes' && recipes().length === 0) {
+      <p>No recipes found.</p>
+    }
+
+    @if (
+      activeFilter() === 'all' &&
+      recipes.length === 0 &&
+      activeFilter() === 'all' &&
+      filteredCollections.length === 0 &&
+      activeFilter() === 'all' &&
+      filteredProfiles.length === 0 &&
+      searchTerm()
+    ) {
+      <p class="color-text-muted">No results</p>
+    }
+
+    @if (activeFilter() === 'all' || activeFilter() === 'recipes') {
+      <div class="row g-4">
+        @for (recipe of recipes(); track recipe.id) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <a [routerLink]="['/recipes', recipe.id]" class="text-decoration-none text-dark">
+              <div class="card h-100">
+                @if (recipe.imageUrl) {
+                  <img [src]="recipe.imageUrl" [alt]="recipe.title" class="card-img-top" />
+                }
+
+                <div class="card-body">
+                  <h2 class="h5 card-title">
+                    {{ recipe.title }}
+                  </h2>
+
+                  <p class="card-text">
+                    {{ recipe.description }}
+                  </p>
+
+                  @if (recipe.tags.length > 0) {
+                    <div class="d-flex flex-wrap gap-2">
+                      @for (tag of recipe.tags; track tag) {
+                        <span class="badge bg-light text-dark"> #{{ tag }} </span>
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+            </a>
+          </div>
+        }
+      </div>
+    }
+
+    @if (
+      (activeFilter() === 'all' || activeFilter() === 'collections') &&
+      filteredCollections().length > 0
+    ) {
+      <section class="mt-5">
+        <h2 class="h4 mb-3">Collections</h2>
+
+        <div class="row g-4">
+          @for (collection of filteredCollections(); track collection.id) {
+            <div class="col-12 col-md-6 col-lg-4">
+              <a
+                [routerLink]="['/collections', collection.id]"
+                class="text-decoration-none text-dark"
+              >
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">
+                      {{ collection.name }}
+                    </h3>
+
+                    @if (collection.description) {
+                      <p class="card-text">
+                        {{ collection.description }}
+                      </p>
+                    }
+
+                    <span class="badge bg-light text-dark"> Public collection </span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          }
+        </div>
+      </section>
+    } @else if (activeFilter() === 'collections' && !searchTerm().trim()) {
+      <p class="text-color-muted">
+        Search for collections to discover other useres' recipe collections.
+      </p>
+    } @else if (activeFilter() === 'collections') {
+      <p class="color-text-muted">No collections found</p>
+    }
+
+    @if (
+      (activeFilter() === 'all' || activeFilter() === 'users') && filteredProfiles().length > 0
+    ) {
+      <section class="mt-5">
+        <h2 class="h4 mb-3">Users</h2>
+
+        <div class="row g-4">
+          @for (profile of filteredProfiles(); track profile.id) {
+            <div class="col-12 col-md-6 col-lg-4">
+              <a [routerLink]="['/profile', profile.id]" class="text-decoration-none text-dark">
+                <div class="card h-100">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">
+                      {{ profile.display_name || profile.username || 'User' }}
+                    </h3>
+
+                    @if (profile.username) {
+                      <p class="text-muted mb-2">@{{ profile.username }}</p>
+                    }
+
+                    @if (profile.bio) {
+                      <p class="card-text">
+                        {{ profile.bio }}
+                      </p>
+                    }
+                  </div>
+                </div>
+              </a>
+            </div>
+          }
+        </div>
+      </section>
+    } @else if (activeFilter() === 'users' && !searchTerm().trim()) {
+      <p class="color-text-muted">Search for a user.</p>
+    } @else if (activeFilter() === 'users') {
+      <p class="color-text-muted">No users found.</p>
+    }
+  }
+</div>

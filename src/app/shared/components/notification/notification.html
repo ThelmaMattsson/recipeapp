@@ -1,0 +1,16 @@
+@if (notificationService.notification(); as notification) {
+  <div
+    class="alert margin-notification"
+    [class.alert-success]="notification.type === 'success'"
+    [class.alert-danger]="notification.type === 'error'"
+    role="alert"
+  >
+    @if (notification.type === 'success') {
+      <i class="fa-regular fa-circle-check me-1"></i>
+      {{ notification.message }}
+    } @else if (notification.type === 'error') {
+      <i class="fa-solid fa-triangle-exclamation me-1"></i>
+      {{ notification.message }}
+    }
+  </div>
+}

@@ -1,6 +1,6 @@
 <div>
   @if (isLoading()) {
-    <p>Loading recipes...</p>
+    <app-spinner />
   } @else if (errorMessage()) {
     <div class="alert alert-danger">{{ errorMessage() }}</div>
   } @else if (savedRecipes().length === 0) {
@@ -9,26 +9,6 @@
       <p>No saved recipes yet.</p>
     </div>
   } @else {
-    <div class="recipe-card-grid">
-      @for (recipe of savedRecipes(); track recipe.id) {
-        <div class="recipe-card">
-          <a [routerLink]="['/recipes', recipe.id]" class="text-decoration-none text-reset">
-            <div>
-              @if (recipe.imageUrl) {
-                <div class="recipe-img-wrapper">
-                  <img [src]="recipe.imageUrl" [alt]="recipe.title" class="card-img-top" />
-                  <h3 class="recipe-title">{{ recipe.title }}</h3>
-                </div>
-              } @else {
-                <div class="recipe-img-wrapper">
-                  <div class="placeholder-img"></div>
-                  <h3 class="recipe-title">{{ recipe.title }}</h3>
-                </div>
-              }
-            </div>
-          </a>
-        </div>
-      }
-    </div>
+    <app-recipe-grid [recipes]="savedRecipes()" />
   }
 </div>

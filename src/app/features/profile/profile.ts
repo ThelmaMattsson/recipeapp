@@ -7,11 +7,13 @@ import { Profile as UserProfile } from '../../core/models/profile.model';
 import { MyRecipes } from './my-recipes/my-recipes';
 import { SavedRecipes } from './saved-recipes/saved-recipes';
 import { DropdownMenu } from '../../shared/components/dropdown-menu/dropdown-menu';
+import { Spinner } from '../../shared/components/spinner/spinner';
+import { FollowService } from '../../core/services/follow-service';
 
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [RouterLink, FormsModule, MyRecipes, SavedRecipes, DropdownMenu],
+  imports: [RouterLink, FormsModule, MyRecipes, SavedRecipes, DropdownMenu, Spinner],
   templateUrl: './profile.html',
   styleUrl: './profile.scss',
 })
@@ -19,6 +21,7 @@ export class Profile implements OnInit {
   readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly profileService = inject(ProfileService);
+  private readonly followService = inject(FollowService);
 
   profile = signal<UserProfile | null>(null);
   isEditing = signal(false);
@@ -27,6 +30,8 @@ export class Profile implements OnInit {
   errorMessage = signal('');
   successMessage = signal('');
   activeTab = signal<'my' | 'saved'>('my');
+  followerCount = signal(0);
+  followingCount = signal(0);
 
   username = '';
   displayName = '';
@@ -41,6 +46,14 @@ export class Profile implements OnInit {
         this.username = profile.username ?? '';
         this.displayName = profile.display_name ?? '';
         this.bio = profile.bio ?? '';
+
+        const [followers, following] = await Promise.all([
+          this.followService.getFollowerCount(profile.id),
+          this.followService.getFollowingCount(profile.id),
+        ]);
+
+        this.followerCount.set(followers);
+        this.followingCount.set(following);
       }
     } catch (error: unknown) {
       console.error('Could not get profile: ', error);

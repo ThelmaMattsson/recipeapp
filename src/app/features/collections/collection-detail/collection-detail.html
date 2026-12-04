@@ -1,1 +1,198 @@
-<p>collection-detail works!</p>
+<div class="collection-container">
+  @if (isLoading()) {
+    <app-spinner />
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  } @else if (collection()) {
+    <!-- VANLIG COLLECTION-VY -->
+    @if (!isEditing() && !showAddRecipes()) {
+      <div class="action-buttons">
+        <app-breadcrumb></app-breadcrumb>
+
+        <div class="title-container">
+          <h1>
+            {{ collection()!.name }}
+          </h1>
+
+          <div class="d-flex gap-2 align-items-center">
+            @if (collection()!.is_public) {
+              <span class="status-badge">
+                <i class="fa-solid fa-users"></i>
+              </span>
+            } @else {
+              <span class="status-badge">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+            }
+          </div>
+        </div>
+
+        @if (canEdit()) {
+          <app-dropdown-menu class="action-button">
+            <button class="dropdown-item-button" dropdown-item (click)="openAddRecipes()">
+              <i class="fa-solid fa-plus"></i>
+              Add recipes
+            </button>
+
+            <button class="dropdown-item-button" dropdown-item (click)="startEditing()">
+              <i class="fa-solid fa-pen"></i>
+              Edit
+            </button>
+
+            <button
+              class="dropdown-item-button text-color-danger"
+              dropdown-item
+              [disabled]="isDeleting()"
+              (click)="deleteCollection()"
+            >
+              <i class="fa-solid fa-trash"></i>
+              {{ isDeleting() ? 'Deleting...' : 'Delete' }}
+            </button>
+          </app-dropdown-menu>
+        }
+      </div>
+
+      <div class="description">
+        @if (collection()!.description) {
+          <p class="text-color-muted mb-0">
+            {{ collection()!.description }}
+          </p>
+        }
+      </div>
+
+      <hr />
+
+      @if (recipes().length === 0) {
+        <div class="text-center py-5">
+          <i class="fa-solid fa-utensils fa-3x text-color-muted mb-3"></i>
+
+          <h2 class="h5">No recipes yet</h2>
+
+          <p class="text-color-muted mb-0">Recipes added to this collection will appear here.</p>
+        </div>
+      } @else {
+        <app-recipe-grid [recipes]="recipes()" [collectionRecipeIds]="collectionRecipeIds()" />
+      }
+    }
+
+    <!-- EDIT-VY -->
+    @if (isEditing()) {
+      <div>
+        <div class="action-buttons">
+          <button type="button" class="back-btn" (click)="cancelEditing()">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <h1 class="add-title">Editing {{ collection()!.name }}</h1>
+        </div>
+        <section class="edit-container">
+          <div class="form-group">
+            <label for="editCollectionName"> Name </label>
+
+            <input id="editCollectionName" type="text" [(ngModel)]="editName" maxlength="80" />
+          </div>
+
+          <div class="form-group">
+            <label for="editCollectionDescription"> Description </label>
+
+            <textarea
+              id="editCollectionDescription"
+              rows="3"
+              [(ngModel)]="editDescription"
+              maxlength="250"
+            ></textarea>
+          </div>
+
+          <div class="form-group-check">
+            <input
+              id="editCollectionPublic"
+              class="form-check-input"
+              type="checkbox"
+              [(ngModel)]="editIsPublic"
+            />
+
+            <label class="form-check-label" for="editCollectionPublic">
+              Make this collection public
+            </label>
+          </div>
+
+          <div class="buttons-end">
+            <button
+              type="button"
+              class="button-secondary"
+              [disabled]="isSaving()"
+              (click)="cancelEditing()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              class="button-primary"
+              [disabled]="isSaving()"
+              (click)="saveCollection()"
+            >
+              {{ isSaving() ? 'Saving...' : 'Save changes' }}
+            </button>
+          </div>
+        </section>
+      </div>
+    }
+
+    <!-- ADD RECIPES-VY -->
+    @if (showAddRecipes()) {
+      <div class="action-buttons">
+        <button type="button" class="back-btn" (click)="closeAddRecipes()">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <h1 class="add-title">
+          {{ collection()!.name }}
+        </h1>
+      </div>
+
+      <div class="profile-tabs">
+        <button
+          type="button"
+          class="profile-tab"
+          [class.active]="activeTab() === 'my'"
+          (click)="setActiveTab('my')"
+        >
+          <i class="fa-solid fa-table-cells-large"></i>
+        </button>
+
+        <button
+          type="button"
+          class="profile-tab"
+          [class.active]="activeTab() === 'saved'"
+          (click)="setActiveTab('saved')"
+        >
+          <i class="fa-regular fa-bookmark"></i>
+        </button>
+      </div>
+
+      @if (isLoadingRecipes()) {
+        <app-spinner />
+      } @else if (availableRecipes().length === 0) {
+        <div class="text-center py-4">
+          <i class="fa-solid fa-utensils fa-2x text-muted mb-3"></i>
+
+          @if (activeTab() === 'my') {
+            <p class="text-muted mb-0">You haven't created any recipes yet.</p>
+          } @else {
+            <p class="text-muted mb-0">You haven't saved any recipes yet.</p>
+          }
+        </div>
+      } @else {
+        <app-recipe-grid
+          [recipes]="availableRecipes()"
+          [showActions]="true"
+          [collectionRecipeIds]="collectionRecipeIds()"
+          [clickable]="false"
+          (addRecipe)="addRecipe($event)"
+          (removeRecipe)="removeRecipe($event)"
+        />
+      }
+    }
+  }
+</div>

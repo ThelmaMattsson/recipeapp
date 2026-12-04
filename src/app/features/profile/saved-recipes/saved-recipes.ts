@@ -4,10 +4,12 @@ import { RouterLink } from '@angular/router';
 import { RecipeService } from '../../../core/services/recipe';
 import { SavedRecipesService } from '../../../core/services/saved-recipes';
 import { Recipe } from '../../../core/models/recipe.model';
+import { Spinner } from '../../../shared/components/spinner/spinner';
+import { RecipeGrid } from '../../../shared/components/recipe-grid/recipe-grid';
 
 @Component({
   selector: 'app-saved-recipes',
-  imports: [RouterLink],
+  imports: [RouterLink, Spinner, RecipeGrid],
   templateUrl: './saved-recipes.html',
   styleUrl: './saved-recipes.scss',
 })

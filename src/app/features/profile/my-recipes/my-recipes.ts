@@ -3,10 +3,12 @@ import { RouterLink } from '@angular/router';
 import { RecipeService } from '../../../core/services/recipe';
 import { AuthService } from '../../../core/services/auth';
 import { Recipe } from '../../../core/models/recipe.model';
+import { Spinner } from '../../../shared/components/spinner/spinner';
+import { RecipeGrid } from '../../../shared/components/recipe-grid/recipe-grid';
 
 @Component({
   selector: 'app-my-recipes',
-  imports: [RouterLink],
+  imports: [RouterLink, Spinner, RecipeGrid],
   templateUrl: './my-recipes.html',
   styleUrl: './my-recipes.scss',
 })

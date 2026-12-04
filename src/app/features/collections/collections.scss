@@ -1,0 +1,93 @@
+.collection-container {
+  margin: 0 var(--spacing-sm);
+}
+
+.action-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  margin-bottom: var(--spacing-sm);
+}
+
+.title-collection {
+  font-size: var(--font-size-lg);
+  margin: 0px;
+  align-self: center;
+  justify-self: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.create-title {
+  font-size: var(--font-size-lg);
+  align-self: center;
+  justify-self: center;
+}
+
+.create-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.buttons-end {
+  margin-top: var(--spacing-xl);
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+.collection-name {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.collection-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.recipe-count {
+  width: fit-content;
+  padding: 0 var(--spacing-xs);
+  border-radius: var(--spacing-xl);
+  height: 22px;
+  color: var(--color-surface);
+  background-color: rgb(211, 210, 210);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xxs);
+  gap: var(--spacing-xs);
+
+  p {
+    font-size: var(--font-size-xs);
+    font-family: 'Instrumental Sans', sans-serif;
+    margin: 0;
+  }
+}
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md-sm);
+  background-color: var(--color-surface);
+  border-radius: 15px;
+  box-shadow: 0px 0.5px 3px rgba(68, 68, 68, 0.1);
+}
+
+.badge-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  align-items: end;
+}
+
+.title-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}

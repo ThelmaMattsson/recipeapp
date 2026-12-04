@@ -1,5 +1,5 @@
-<article class="recipe-card" [routerLink]="['/recipes', recipe.id]">
-  <div class="recipe-img-wrapper">
+<article class="recipe-card">
+  <div class="recipe-img-wrapper" [routerLink]="['/recipes', recipe.id]">
     @if (recipe.imageUrl) {
       <img [src]="recipe.imageUrl" [alt]="recipe.title" class="recipe-img" />
       <h3 class="recipe-title">{{ recipe.title }}</h3>
@@ -11,7 +11,7 @@
 
   <div class="recipe-card__content">
     @if (profile?.username) {
-      <h4 class="recipe-owner">@{{ profile?.username }}</h4>
+      <a class="recipe-owner" [routerLink]="['/profile', profile?.id]">@{{ profile?.username }}</a>
     }
 
     <p class="recipe-card__description">

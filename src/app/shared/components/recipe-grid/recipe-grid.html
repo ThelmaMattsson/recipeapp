@@ -1,0 +1,41 @@
+<div class="recipe-card-grid">
+  @for (recipe of recipes(); track recipe.id) {
+    <div class="recipe-card">
+      @if (clickable()) {
+        <a [routerLink]="['/recipes', recipe.id]" class="recipe-link">
+          @if (recipe.imageUrl) {
+            <img [src]="recipe.imageUrl" [alt]="recipe.title" class="card-img-top" />
+          } @else {
+            <div class="placeholder-img"></div>
+          }
+
+          <h3 class="recipe-title">{{ recipe.title }}</h3>
+        </a>
+      } @else {
+        <div class="recipe-link">
+          @if (recipe.imageUrl) {
+            <img [src]="recipe.imageUrl" [alt]="recipe.title" class="card-img-top" />
+          } @else {
+            <div class="placeholder-img"></div>
+          }
+
+          <h3 class="recipe-title">{{ recipe.title }}</h3>
+        </div>
+      }
+
+      @if (showActions()) {
+        <div class="recipe-action">
+          @if (isRecipeInCollection(recipe.id)) {
+            <button type="button" class="remove-btn" (click)="removeRecipe.emit(recipe.id)">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+          } @else {
+            <button type="button" class="add-btn" (click)="addRecipe.emit(recipe.id)">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

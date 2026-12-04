@@ -1,1 +1,114 @@
-<p>collections works!</p>
+<div class="collection-container">
+  @if (!isCreating()) {
+    <section class="action-buttons">
+      <h1 class="title-collection">My collections</h1>
+      <app-dropdown-menu class="action-button">
+        <button dropdown-item type="button" class="dropdown-item-button" (click)="startCreating()">
+          <i class="fa-solid fa-pen"></i>
+          New collection
+        </button>
+      </app-dropdown-menu>
+    </section>
+  }
+
+  @if (isCreating()) {
+    <div class="create-form">
+      <h2 class="create-title">Create collection</h2>
+
+      <div class="form-group">
+        <label for="collectionName"> Name </label>
+
+        <input
+          id="collectionName"
+          type="text"
+          [(ngModel)]="newName"
+          maxlength="80"
+          placeholder="For example: Christmas recipes"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="collectionDescription"> Description </label>
+
+        <textarea
+          id="collectionDescription"
+          rows="3"
+          [(ngModel)]="newDescription"
+          maxlength="250"
+          placeholder="What is this collection about?"
+        ></textarea>
+      </div>
+
+      <div class="form-group-check">
+        <input
+          id="collectionPublic"
+          class="form-check-input"
+          type="checkbox"
+          [(ngModel)]="newIsPublic"
+        />
+        <label class="form-check-label" for="collectionPublic">Make this collection public</label>
+      </div>
+
+      <div class="buttons-end">
+        <button type="button" class="button-secondary" (click)="cancelCreating()">Cancel</button>
+        <button type="button" class="button-primary" (click)="createCollection()">
+          Create collection
+        </button>
+      </div>
+    </div>
+  } @else {
+    @if (isLoading()) {
+      <app-spinner />
+    } @else if (collections().length === 0 && !isCreating()) {
+      <div class="text-center py-5">
+        <i class="fa-solid fa-folder-open fa-3x text-color-muted mb-3"></i>
+
+        <h2 class="h5">No collections yet</h2>
+
+        <p class="text-color-muted">Create your first collection to organize your recipes.</p>
+
+        <button type="button" class="button-secondary" (click)="startCreating()">
+          <i class="fa-solid fa-plus"></i>
+          Create collection
+        </button>
+      </div>
+    } @else {
+      <div class="row g-2">
+        @for (collection of collections(); track collection.id) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <a
+              [routerLink]="['/collections', collection.id]"
+              class="text-decoration-none text-reset"
+            >
+              <div class="card-content">
+                <div class="title-container">
+                  <h2 class="collection-name">
+                    {{ collection.name }}
+                  </h2>
+
+                  @if (collection.description) {
+                    <p class="collection-description">
+                      {{ collection.description }}
+                    </p>
+                  }
+                </div>
+
+                <div class="badge-container">
+                  @if (collection.is_public) {
+                    <span class="status-badge"><i class="fa-solid fa-users"></i></span>
+                  } @else {
+                    <span class="status-badge"><i class="fa-solid fa-lock"></i></span>
+                  }
+                  <div class="recipe-count">
+                    <i class="fa-solid fa-utensils"></i>
+                    <p>{{ recipeCounts()[collection.id] ?? 0 }}</p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

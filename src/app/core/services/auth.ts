@@ -33,7 +33,13 @@ export class AuthService {
   }
 
   async signUp(email: string, password: string) {
-    const { data, error } = await this.withTimeout(this.supabase.auth.signUp({ email, password }));
+    const { data, error } = await this.withTimeout(
+      this.supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: 'https://thelmamattsson.github.io/recipeapp/' },
+      }),
+    );
 
     if (error) {
       throw error;

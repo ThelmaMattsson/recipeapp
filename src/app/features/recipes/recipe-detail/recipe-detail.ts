@@ -7,11 +7,11 @@ import { RecipeService } from '../../../core/services/recipe';
 import { SavedRecipesService } from '../../../core/services/saved-recipes';
 import { Breadcrumb } from '../../../shared/components/breadcrumb/breadcrumb';
 import { DropdownMenu } from '../../../shared/components/dropdown-menu/dropdown-menu';
-
+import { Spinner } from '../../../shared/components/spinner/spinner';
 @Component({
   selector: 'app-recipe-detail',
   standalone: true,
-  imports: [RouterLink, Breadcrumb, DropdownMenu],
+  imports: [RouterLink, Breadcrumb, DropdownMenu, Spinner],
   templateUrl: './recipe-detail.html',
   styleUrl: './recipe-detail.scss',
 })

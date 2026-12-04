@@ -1,7 +1,7 @@
 <div>
   @if (authService.user(); as user) {
     @if (isLoading()) {
-      <p>Loading profile...</p>
+      <app-spinner />
     } @else {
       @if (!isEditing()) {
         <div class="profile-container">
@@ -27,20 +27,29 @@
           </section>
 
           <div class="profile-metadata">
-            <div
-              class="rounded-circle bg-light d-flex align-items-center justify-content-center"
-              style="width: 64px; height: 64px; border: 1px solid var(--color-border)"
-            >
-              <i class="fa-solid fa-user fa-2x"></i>
-            </div>
+            <h2 class="display-name">{{ profile()?.display_name || 'My account' }}</h2>
 
-            <div>
-              <h2 class="display-name">{{ profile()?.display_name || 'My account' }}</h2>
-            </div>
+            @if (profile()?.bio) {
+              <p class="bio">{{ profile()?.bio }}</p>
+            }
           </div>
-          @if (profile()?.bio) {
-            <p class="bio">{{ profile()?.bio }}</p>
-          }
+          <div class="d-flex gap-4 my-3">
+            <a
+              [routerLink]="['/profile', profile()?.id, 'followers']"
+              class="text-decoration-none text-dark"
+            >
+              <strong>{{ followerCount() }}</strong>
+              <span class="text-muted"> Followers</span>
+            </a>
+
+            <a
+              [routerLink]="['/profile', profile()?.id, 'following']"
+              class="text-decoration-none text-dark"
+            >
+              <strong>{{ followingCount() }}</strong>
+              <span class="text-muted"> Following</span>
+            </a>
+          </div>
 
           <div class="profile-tabs">
             <button

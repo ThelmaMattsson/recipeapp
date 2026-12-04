@@ -31,14 +31,16 @@ export class ProfileService {
     return data as Profile | null;
   }
 
-  async getProfilesByIds(ids: string[]): Promise<Pick<Profile, 'id' | 'username'>[]> {
+  async getProfilesByIds(
+    ids: string[],
+  ): Promise<Pick<Profile, 'id' | 'username' | 'display_name'>[]> {
     if (ids.length === 0) {
       return [];
     }
 
     const { data, error } = await this.supabase
       .from('profiles')
-      .select('id, username')
+      .select('id, username, display_name')
       .in('id', ids);
 
     if (error) {
@@ -69,5 +71,33 @@ export class ProfileService {
     if (error) {
       throw error;
     }
+  }
+
+  async searchPublicProfiles(searchTerm: string): Promise<Profile[]> {
+    const term = searchTerm.trim();
+
+    let query = this.supabase.from('profiles').select('*');
+
+    if (term) {
+      query = query.or(`username.ilike.%${term}%,display_name.ilike.%${term}%`);
+    }
+
+    const { data, error } = await query.order('display_name', { ascending: true });
+
+    if (error) throw error;
+
+    return data as Profile[];
+  }
+
+  async getProfileById(id: string): Promise<Profile | null> {
+    const { data, error } = await this.supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    return data as Profile | null;
   }
 }

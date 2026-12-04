@@ -1,0 +1,86 @@
+.title-container {
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: flex-start;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  h1 {
+    font-size: var(--font-size-lg);
+    margin: 0;
+  }
+}
+
+.description {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-tabs {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: var(--spacing-xs);
+}
+
+.profile-tab {
+  flex: 1;
+  padding: 0 var(--spacing-sm) var(--spacing-sm) var(--spacing-sm);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+
+  i {
+    color: var(--color-text);
+  }
+}
+
+.profile-tab.active {
+  border-bottom-color: #111;
+}
+
+.action-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  height: 30px;
+  position: relative;
+}
+
+.action-button {
+  justify-self: flex-end;
+  margin-right: var(--spacing-md);
+}
+
+.back-btn {
+  border: none;
+  background-color: transparent;
+  padding: 0;
+}
+
+.add-title {
+  font-size: var(--font-size-lg);
+  position: absolute;
+  text-align: center;
+  align-self: center;
+  justify-self: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: var(--spacing-xs);
+}
+
+.edit-container {
+  margin: 0 var(--spacing-sm);
+}
+
+.buttons-end {
+  margin-top: var(--spacing-xl);
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}

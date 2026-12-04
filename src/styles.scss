@@ -8,6 +8,7 @@
 body {
   background: var(--color-background);
   color: var(--color-text);
+  max-width: 400px;
 }
 
 .dropdown-item-button {
@@ -21,6 +22,14 @@ body {
   text-align: left;
   text-wrap: nowrap;
   padding: 0px;
+  text-decoration: none;
+  font-family: 'Instrumental Sans-serif', sans-serif;
+  font-size: var(--font-size-sm);
+
+  a {
+    text-decoration: none;
+    color: var(--color-text);
+  }
 
   &:hover {
     background: var(--color-surface-hover);

@@ -7,6 +7,9 @@ import { RecipeForm } from './features/recipes/recipe-form/recipe-form';
 import { Collections } from './features/collections/collections';
 import { Profile } from './features/profile/profile';
 import { SearchPage } from './features/search-page/search-page';
+import { CollectionDetail } from './features/collections/collection-detail/collection-detail';
+import { PublicProfile } from './features/profile/public-profile/public-profile';
+import { Followers } from './features/profile/followers/followers';
 
 export const routes: Routes = [
   {
@@ -38,8 +41,20 @@ export const routes: Routes = [
     component: Collections,
   },
   {
+    path: 'collections/:id',
+    component: CollectionDetail,
+  },
+  {
     path: 'profile',
     component: Profile,
+  },
+  {
+    path: 'profile/:id',
+    component: PublicProfile,
+  },
+  {
+    path: 'profile/:id/:type',
+    component: Followers,
   },
   {
     path: 'auth',

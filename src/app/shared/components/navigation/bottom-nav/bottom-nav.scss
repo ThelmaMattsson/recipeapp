@@ -1,21 +1,40 @@
+// .bottom-nav {
+//   position: fixed;
+//   bottom: 0;
+//   left: 0;
+//   right: 0;
+//   background: var(--color-surface);
+
+//   height: 50px;
+
+//   display: flex;
+//   justify-content: space-around;
+//   align-items: center;
+//   border-top: 1px solid var(--color-border);
+
+//   z-index: 1000;
+
+//   padding: 0 12px;
+//   padding-bottom: env(safe-area-inset-bottom);
+// }
 .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
-  right: 0;
+
+  width: 100%;
+  max-width: 400px;
+
   background: var(--color-surface);
-
   height: 50px;
-
   display: flex;
   justify-content: space-around;
   align-items: center;
   border-top: 1px solid var(--color-border);
-
   z-index: 1000;
-
   padding: 0 12px;
   padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
 }
 
 .nav-icon {
@@ -87,9 +106,3 @@
   font-size: 28px;
   line-height: 1;
 }
-
-// @media (min-width: 768px) {
-//   .bottom-nav {
-//     display: none;
-//   }
-// }
