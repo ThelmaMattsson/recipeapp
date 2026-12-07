@@ -7,17 +7,18 @@ import { Profile } from '../../core/models/profile.model';
 import { FollowService } from '../../core/services/follow-service';
 import { SupabaseService } from '../../core/services/supabase.service';
 import { NotificationService } from '../../core/services/notification';
+import { Spinner } from '../../shared/components/spinner/spinner';
 
 @Component({
   selector: 'app-home',
-  imports: [RecipeCard],
+  imports: [RecipeCard, Spinner],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class Home {
   recipes = signal<Recipe[]>([]);
   profiles = signal<Partial<Record<string, Pick<Profile, 'id' | 'username'>>>>({});
-  errorMessage = signal('');
+  isLoading = signal(true);
 
   private readonly notificationService = inject(NotificationService);
 
@@ -45,7 +46,7 @@ export class Home {
 
       const followingIds = await this.followService.getFollowing(currentUser.id);
 
-      const allowedUserIds = new Set([currentUser.is_anonymous, ...followingIds]);
+      const allowedUserIds = new Set([currentUser.id, ...followingIds]);
 
       this.recipeService.getRecipes().subscribe({
         next: (recipes) => {
@@ -81,8 +82,10 @@ export class Home {
         },
       });
     } catch (error: unknown) {
-      console.error('COuld not load homefeed: ', error);
-      this.notificationService.showError('Could not load your home feed.');
+      console.error('Could not load homefeed: ', error);
+      this.notificationService.showError('Could not load your home feed. Are you logged in?');
+    } finally {
+      this.isLoading.set(false);
     }
   }
 }

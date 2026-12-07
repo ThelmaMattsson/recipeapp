@@ -6,9 +6,8 @@
 }
 
 .recipe-container {
-  background-color: var(--color-surface);
   color: var(--color-text);
-  padding: var(--spacing-md);
+  padding: 0 var(--spacing-sm) var(--spacing-md) var(--spacing-sm);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -20,11 +19,21 @@
   width: 100%;
   display: flex;
   justify-content: space-between;
+  height: 30px;
+  align-items: center;
+}
+
+.status-badge {
+  width: fit-content;
+  border-radius: var(--spacing-lg);
+  padding: 0 var(--spacing-xs);
+  font-family: 'Instrumental Sans', sans-serif;
+  gap: var(--spacing-xxs);
 }
 
 .recipe-detail__image-wrapper {
   position: relative;
-  aspect-ratio: 5 / 3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   width: 100%;
 }
@@ -36,11 +45,27 @@
   display: block;
 }
 
-.recipedetails__meta-data {
-  display: flex;
-  gap: var(--spacing-md);
+.recipe-title {
+  font-size: var(--font-size-lg);
+  margin: 0px;
+  align-self: center;
+  justify-self: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
+.recipe-details__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  align-items: center;
+}
+.recipe-details__metadata {
+  display: flex;
+  gap: var(--spacing-xs);
+  justify-content: center;
+}
 .recipedetails__h2 {
   display: flex;
   gap: var(--spacing-md);
@@ -52,9 +77,51 @@
   text-decoration: underline;
 }
 
-@media (min-width: 450px) {
-  .recipe-detail__image-wrapper {
-    max-height: 200px;
-    max-width: 400px;
-  }
+.description {
+  font-size: var(--font-size-sm);
+  margin: 0;
+  text-align: center;
 }
+
+.recipe-detail__tags {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+.recipe-detail__tag {
+  background-color: var(--color-primary-light);
+  border-radius: var(--spacing-lg);
+  color: var(--color-surface);
+  padding: var(--spacing-xxs) var(--spacing-sm);
+  text-wrap: nowrap;
+  gap: var(--spacing-sm);
+  font-family: 'Instrumental Sans', sans-serif;
+  font-size: var(--font-size-xxs);
+}
+.placeholder-img {
+  background-color: var(--color-primary-super-light);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.recipe-title {
+  color: #ffffff;
+  font-size: var(--font-size-2xl);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  cursor: pointer;
+}
+
+.recipe-detail__image-wrapper img,
+.placeholder-img {
+  filter: brightness(0.92);
+}
+
+// @media (min-width: 450px) {
+//   .recipe-detail__image-wrapper {
+//     max-height: 200px;
+//     max-width: 400px;
+//   }
+// }

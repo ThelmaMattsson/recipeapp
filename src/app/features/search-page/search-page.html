@@ -51,71 +51,35 @@
     <app-spinner />
   }
 
-  @if (errorMessage()) {
-    <div class="alert alert-danger">
-      {{ errorMessage() }}
-    </div>
-  }
-
-  @if (!isLoading() && !errorMessage()) {
+  @if (!isLoading()) {
     @if (activeFilter() === 'recipes' && recipes().length === 0) {
       <p>No recipes found.</p>
     }
 
     @if (
       activeFilter() === 'all' &&
-      recipes.length === 0 &&
+      recipes().length === 0 &&
       activeFilter() === 'all' &&
-      filteredCollections.length === 0 &&
+      filteredCollections().length === 0 &&
       activeFilter() === 'all' &&
-      filteredProfiles.length === 0 &&
+      filteredProfiles().length === 0 &&
       searchTerm()
     ) {
       <p class="color-text-muted">No results</p>
     }
 
     @if (activeFilter() === 'all' || activeFilter() === 'recipes') {
-      <div class="row g-4">
-        @for (recipe of recipes(); track recipe.id) {
-          <div class="col-12 col-md-6 col-lg-4">
-            <a [routerLink]="['/recipes', recipe.id]" class="text-decoration-none text-dark">
-              <div class="card h-100">
-                @if (recipe.imageUrl) {
-                  <img [src]="recipe.imageUrl" [alt]="recipe.title" class="card-img-top" />
-                }
-
-                <div class="card-body">
-                  <h2 class="h5 card-title">
-                    {{ recipe.title }}
-                  </h2>
-
-                  <p class="card-text">
-                    {{ recipe.description }}
-                  </p>
-
-                  @if (recipe.tags.length > 0) {
-                    <div class="d-flex flex-wrap gap-2">
-                      @for (tag of recipe.tags; track tag) {
-                        <span class="badge bg-light text-dark"> #{{ tag }} </span>
-                      }
-                    </div>
-                  }
-                </div>
-              </div>
-            </a>
-          </div>
-        }
-      </div>
+      <app-recipe-grid [recipes]="recipes()" />
     }
 
     @if (
       (activeFilter() === 'all' || activeFilter() === 'collections') &&
       filteredCollections().length > 0
     ) {
-      <section class="mt-5">
-        <h2 class="h4 mb-3">Collections</h2>
+      <section class="">
+        <h2 class="h4 mb-1">Collections</h2>
 
-        <div class="row g-4">
+        <div class="row g-2">
           @for (collection of filteredCollections(); track collection.id) {
             <div class="col-12 col-md-6 col-lg-4">
               <a
@@ -153,10 +117,10 @@
     @if (
       (activeFilter() === 'all' || activeFilter() === 'users') && filteredProfiles().length > 0
     ) {
-      <section class="mt-5">
-        <h2 class="h4 mb-3">Users</h2>
+      <section class="">
+        <h2 class="h4 mb-1">Users</h2>
 
-        <div class="row g-4">
+        <div class="row g-2">
           @for (profile of filteredProfiles(); track profile.id) {
             <div class="col-12 col-md-6 col-lg-4">
               <a [routerLink]="['/profile', profile.id]" class="text-decoration-none text-dark">
@@ -168,12 +132,6 @@
 
                     @if (profile.username) {
                       <p class="text-muted mb-2">@{{ profile.username }}</p>
-                    }
-
-                    @if (profile.bio) {
-                      <p class="card-text">
-                        {{ profile.bio }}
-                      </p>
                     }
                   </div>
                 </div>

@@ -21,23 +21,59 @@ export class SavedRecipes implements OnInit {
   isLoading = signal(true);
   errorMessage = signal('');
 
+  // async ngOnInit(): Promise<void> {
+  //   try {
+  //     const savedIds = await this.savedRecipesService.getSavedRecipeIds();
+
+  //     this.recipeService.getRecipes().subscribe({
+  //       next: (recipes) => {
+  //         this.savedRecipes.set(recipes.filter((recipe) => savedIds.includes(recipe.id)));
+  //         this.isLoading.set(false);
+  //       },
+  //       error: (error) => {
+  //         console.error(error);
+  //         this.errorMessage.set('Could not load saved recipes.');
+  //         this.isLoading.set(false);
+  //       },
+  //     });
+  //   } catch (error) {
+  //     console.error(error);
+  //     this.errorMessage.set('Could not load saved recipes.');
+  //     this.isLoading.set(false);
+  //   }
+  // }
+
   async ngOnInit(): Promise<void> {
     try {
       const savedIds = await this.savedRecipesService.getSavedRecipeIds();
 
+      console.log('Sparade recept-ID:n:', savedIds);
+
       this.recipeService.getRecipes().subscribe({
         next: (recipes) => {
-          this.savedRecipes.set(recipes.filter((recipe) => savedIds.includes(recipe.id)));
+          console.log(
+            'Alla recept:',
+            recipes.map((recipe) => ({
+              id: recipe.id,
+              title: recipe.title,
+            })),
+          );
+
+          const filteredRecipes = recipes.filter((recipe) => savedIds.includes(recipe.id));
+
+          console.log('Matchade sparade recept:', filteredRecipes);
+
+          this.savedRecipes.set(filteredRecipes);
           this.isLoading.set(false);
         },
         error: (error) => {
-          console.error(error);
+          console.error('Could not load recipes:', error);
           this.errorMessage.set('Could not load saved recipes.');
           this.isLoading.set(false);
         },
       });
     } catch (error) {
-      console.error(error);
+      console.error('Could not load saved recipe IDs:', error);
       this.errorMessage.set('Could not load saved recipes.');
       this.isLoading.set(false);
     }

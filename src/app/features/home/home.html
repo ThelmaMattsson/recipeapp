@@ -1,18 +1,17 @@
-<section class="home">
-  <div class="container">
-    <header class="home__header"></header>
-
-    @if (errorMessage()) {
-      <p role="alert">{{ errorMessage() }}</p>
+<div class="home__recipes">
+  @if (isLoading()) {
+    <app-spinner />
+  } @else if (recipes().length === 0) {
+    <p class="text-color-muted text-center py-5">
+      No recipes to show yet. Follow other users to see their recipes here!
+    </p>
+  } @else {
+    <h1 class="page-title">My recipe feed</h1>
+    @for (recipe of recipes(); track recipe.id) {
+      <app-recipe-card
+        [recipe]="recipe"
+        [profile]="recipe.userId ? (profiles()[recipe.userId] ?? null) : null"
+      />
     }
-
-    <div class="home__recipes">
-      @for (recipe of recipes(); track recipe.id) {
-        <app-recipe-card
-          [recipe]="recipe"
-          [profile]="recipe.userId ? profiles()[recipe.userId] ?? null : null"
-        />
-      }
-    </div>
-  </div>
-</section>
+  }
+</div>

@@ -1,3 +1,8 @@
-.home__header {
-  padding: var(--spacing-lg) 0;
+.page-title {
+  font-size: var(--font-size-lg);
+  margin: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
 }

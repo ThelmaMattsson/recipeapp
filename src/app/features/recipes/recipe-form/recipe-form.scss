@@ -1,7 +1,17 @@
+.title {
+  font-size: var(--font-size-lg);
+  margin: 0px;
+  align-self: center;
+  justify-self: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .recipe-form {
   max-width: 800px;
   margin: 0 auto;
-  padding: var(--spacing-sm);
+  padding: 0 var(--spacing-sm);
   font-family: 'Instrument Sans', sans-serif;
 }
 
@@ -21,6 +31,7 @@
   background: var(--color-surface);
   padding: var(--spacing-md);
   margin-bottom: var(--spacing-md);
+  margin-top: var(--spacing-sm);
 }
 
 .recipe-form__section h2 {
@@ -148,116 +159,244 @@ textarea {
   margin-top: var(--spacing-md);
 }
 
-.image-preview {
-  margin-top: 16px;
+// .image-preview img {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
+
+// .image-upload:hover {
+//   border-color: var(--color-primary);
+// }
+
+// .image-upload input {
+//   position: absolute;
+//   width: 1px;
+//   height: 1px;
+//   opacity: 0;
+//   pointer-events: none;
+// }
+
+// .image-upload__empty {
+//   height: 100%;
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 8px;
+//   color: var(--color-text-muted);
+// }
+
+// .image-upload__empty i {
+//   font-size: 32px;
+//   color: var(--color-primary);
+// }
+
+// .image-upload__empty span {
+//   font-size: 16px;
+//   font-weight: 600;
+//   color: var(--color-text);
+// }
+
+// .image-upload__empty small {
+//   font-size: 14px;
+//   color: var(--color-text-muted);
+// }
+
+// .image-upload__preview {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
+
+// .image-upload__overlay {
+//   position: absolute;
+//   inset: 0;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 8px;
+//   background: rgba(0, 0, 0, 0.45);
+//   color: white;
+//   opacity: 0;
+//   transition: 0.2s ease;
+// }
+
+// .image-upload:hover .image-upload__overlay {
+//   opacity: 1;
+// }
+
+// .image-upload__empty {
+//   width: 100%;
+//   height: 100%;
+//   border: 0;
+//   background: transparent;
+
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 8px;
+
+//   cursor: pointer;
+//   color: var(--color-text-muted);
+// }
+
+// .image-upload__empty i {
+//   font-size: 32px;
+//   color: var(--color-primary);
+// }
+
+// .image-upload__empty span {
+//   font-size: 16px;
+//   font-weight: 600;
+//   color: var(--color-text);
+// }
+
+// .image-upload__empty small {
+//   font-size: 14px;
+// }
+
+// .image-upload__preview {
+//   position: relative;
+//   width: 100%;
+//   height: 100%;
+// }
+
+// .image-upload__preview img {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
+
+// .image-upload__change {
+//   position: absolute;
+//   left: 50%;
+//   top: 50%;
+//   transform: translate(-50%, -50%);
+
+//   border: 0;
+//   border-radius: var(--radius-md);
+//   padding: 10px 16px;
+
+//   background: rgba(0, 0, 0, 0.65);
+//   color: white;
+
+//   cursor: pointer;
+// }
+
+.action-buttons {
   width: 100%;
-  max-width: 400px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 30px;
 }
 
-.image-preview img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+// .image-crop-actions {
+//   display: flex;
+//   justify-content: flex-end;
+//   gap: var(--spacing-sm);
+//   margin-top: var(--spacing-md);
+// }
 
+// .image-upload__preview {
+//   position: relative;
+//   width: 100%;
+//   aspect-ratio: 1 / 1;
+//   overflow: hidden;
+// }
+
+// .image-upload__preview img {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
+// .image-upload.image-upload--cropping {
+//   height: auto;
+//   min-height: 0;
+//   overflow: visible;
+//   cursor: default;
+// }
+
+// .image-crop-actions {
+//   display: flex;
+//   justify-content: flex-end;
+//   gap: var(--spacing-sm);
+//   margin-top: var(--spacing-md);
+// }
+
+// .image-crop-actions {
+//   display: flex;
+//   justify-content: flex-end;
+//   gap: var(--spacing-sm);
+//   margin-top: var(--spacing-md);
+// }
+// .image-upload {
+//   position: relative;
+//   display: block;
+//   width: 100%;
+//   height: auto;
+//   min-height: 0;
+//   overflow: hidden;
+//   border: 2px dashed var(--color-primary-light);
+//   border-radius: var(--radius-lg);
+//   background: var(--color-background);
+// }
+
+// .image-crop-container {
+//   display: block;
+//   width: 100%;
+//   padding: var(--spacing-sm);
+// }
+
+// .image-crop-container image-cropper {
+//   display: block;
+//   width: 100%;
+//   height: 280px;
+//   max-width: 100%;
+// }
+
+// .image-upload__preview {
+//   position: relative;
+//   width: 100%;
+//   aspect-ratio: 1 / 1;
+//   overflow: hidden;
+// }
+
+// .image-upload__preview img {
+//   display: block;
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
+
+/* Image upload */
 .image-upload {
   position: relative;
   display: block;
   width: 100%;
-  height: 280px;
-  overflow: hidden;
   border: 2px dashed var(--color-primary-light);
   border-radius: var(--radius-lg);
-  background: var(--color-background);
-  cursor: pointer;
-  transition: 0.2s ease;
+  background: transparent;
+  overflow: hidden;
 }
 
 .image-upload:hover {
   border-color: var(--color-primary);
 }
 
-.image-upload input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.image-upload__empty {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: var(--color-text-muted);
-}
-
-.image-upload__empty i {
-  font-size: 32px;
-  color: var(--color-primary);
-}
-
-.image-upload__empty span {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.image-upload__empty small {
-  font-size: 14px;
-  color: var(--color-text-muted);
-}
-
-.image-upload__preview {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.image-upload__overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: rgba(0, 0, 0, 0.45);
-  color: white;
-  opacity: 0;
-  transition: 0.2s ease;
-}
-
-.image-upload:hover .image-upload__overlay {
-  opacity: 1;
-}
-
-.image-upload {
-  width: 100%;
-  height: 280px;
-  border: 2px dashed var(--color-primary-light);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--color-background);
-}
-
+/* Empty upload button */
 .image-upload__empty {
   width: 100%;
-  height: 100%;
+  min-height: 180px;
   border: 0;
   background: transparent;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   cursor: pointer;
   color: var(--color-text-muted);
 }
@@ -267,23 +406,16 @@ textarea {
   color: var(--color-primary);
 }
 
-.image-upload__empty span {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.image-upload__empty small {
-  font-size: 14px;
-}
-
+/* Selected image preview */
 .image-upload__preview {
   position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
 }
 
 .image-upload__preview img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -294,19 +426,39 @@ textarea {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-
   border: 0;
   border-radius: var(--radius-md);
   padding: 10px 16px;
-
   background: rgba(0, 0, 0, 0.65);
   color: white;
-
   cursor: pointer;
 }
 
-.action-buttons {
+/* Image cropper */
+.image-upload.image-upload--cropping {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.image-crop-container {
   width: 100%;
+  padding: 0;
+  background: transparent;
+}
+
+.image-crop-container image-cropper {
+  display: block;
+  width: 100%;
+  height: 280px;
+  max-width: 100%;
+}
+
+/* Crop buttons */
+.image-crop-actions {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
 }

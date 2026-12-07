@@ -1,18 +1,17 @@
-<div class="container py-5">
+<div class="container pt-2 pb-5">
   <div class="row justify-content-center">
     <div class="col-12 col-md-7 col-lg-5">
       <div class="card shadow-sm border-0 p-4">
         <h1 class="h3 text-center mb-4">
-          {{ isRegisterMode() ? 'Skapa konto' : 'Logga in' }}
+          {{ isRegisterMode() ? 'Create account' : 'Log in' }}
         </h1>
 
         <form (ngSubmit)="submit()" #authForm="ngForm">
-          <div class="mb-3">
-            <label for="email" class="form-label">E-post</label>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
             <input
               id="email"
               type="email"
-              class="form-control"
               name="email"
               [ngModel]="email()"
               (ngModelChange)="email.set($event)"
@@ -22,12 +21,11 @@
             />
           </div>
 
-          <div class="mb-3">
-            <label for="password" class="form-label">Lösenord</label>
+          <div class="from-group">
+            <label for="password" class="form-label">Password</label>
             <input
               id="password"
               type="password"
-              class="form-control"
               name="password"
               [ngModel]="password()"
               (ngModelChange)="password.set($event)"
@@ -35,31 +33,19 @@
               minlength="6"
               [autocomplete]="isRegisterMode() ? 'new-password' : 'current-password'"
             />
-            <small class="text-muted"> Minst 6 tecken. </small>
+            <small class="text-muted"> Minimun 6 letters. </small>
           </div>
 
-          @if (errorMessage()) {
-            <div class="alert alert-danger">
-              {{ errorMessage() }}
-            </div>
-          }
-
-          @if (successMessage()) {
-            <div class="alert alert-success">
-              {{ successMessage() }}
-            </div>
-          }
-
           <button type="submit" class="button-primary" [disabled]="authForm.invalid || isLoading()">
-            {{ isLoading() ? 'Vänta...' : isRegisterMode() ? 'Skapa konto' : 'Logga in' }}
+            {{ isLoading() ? 'Wait...' : isRegisterMode() ? 'Create account' : 'Log in' }}
           </button>
         </form>
 
         <p class="text-center mt-4 mb-0">
-          {{ isRegisterMode() ? 'Har du redan ett konto?' : 'Saknar du konto?' }}
+          {{ isRegisterMode() ? 'Already signed up? ' : 'Not signed up yet? ' }}
 
-          <button type="button" class="button-secondary" (click)="toggleMode()">
-            {{ isRegisterMode() ? 'Logga in' : 'Skapa konto' }}
+          <button type="button" class="button-secondary ms-1" (click)="toggleMode()">
+            {{ isRegisterMode() ? 'Log in' : 'Create account' }}
           </button>
         </p>
       </div>

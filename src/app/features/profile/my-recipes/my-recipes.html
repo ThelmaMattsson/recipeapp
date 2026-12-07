@@ -6,7 +6,7 @@
   } @else if (myRecipes().length === 0) {
     <div class="text-center py-4">
       <i class="fa-solid fa-utensils fa-2x text-muted mb-3"></i>
-      <a routerLink="/recipes/new" class="btn btn-outline-primary">Create your first recipe</a>
+      <a routerLink="/recipes/new" class="button-secondary">Create your first recipe</a>
     </div>
   } @else {
     <app-recipe-grid [recipes]="myRecipes()" />

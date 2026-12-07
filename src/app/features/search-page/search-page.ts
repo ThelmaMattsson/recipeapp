@@ -9,10 +9,12 @@ import { ProfileService } from '../../core/services/profile';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Spinner } from '../../shared/components/spinner/spinner';
+import { RecipeGrid } from '../../shared/components/recipe-grid/recipe-grid';
+import { NotificationService } from '../../core/services/notification';
 
 @Component({
   selector: 'app-search-page',
-  imports: [FormsModule, RouterLink, Spinner],
+  imports: [FormsModule, RouterLink, Spinner, RecipeGrid],
   templateUrl: './search-page.html',
   styleUrl: './search-page.scss',
 })
@@ -21,12 +23,12 @@ export class SearchPage implements OnInit {
   private readonly collectionService = inject(CollectionService);
   private readonly profileService = inject(ProfileService);
   private readonly searchSubject = new Subject<string>();
+  private readonly notificationService = inject(NotificationService);
 
   searchTerm = signal('');
   recipes = signal<Recipe[]>([]);
   collections = signal<Collection[]>([]);
   isLoading = signal(true);
-  errorMessage = signal('');
   activeFilter = signal<'all' | 'recipes' | 'collections' | 'users'>('all');
   profiles = signal<Profile[]>([]);
 
@@ -46,14 +48,13 @@ export class SearchPage implements OnInit {
 
   async loadLatestRecipes(): Promise<void> {
     this.isLoading.set(true);
-    this.errorMessage.set('');
 
     try {
       const recipes = await this.recipeService.getLatestPublicRecipes();
       this.recipes.set(recipes);
     } catch (error) {
       console.error('Could not load latest recipes: ', error);
-      this.errorMessage.set('Could not load recipes. Try again.');
+      this.notificationService.showError('Could not load recipes. Try again.');
     } finally {
       this.isLoading.set(false);
     }
@@ -139,13 +140,11 @@ export class SearchPage implements OnInit {
     }
 
     try {
-      this.errorMessage.set('');
-
       const recipes = await this.recipeService.searchRecipes(term);
       this.recipes.set(recipes);
     } catch (error) {
       console.error('Could not search recipes: ', error);
-      this.errorMessage.set('Could not search recipes. Try again.');
+      this.notificationService.showError('Could not search recipes. Try again.');
       this.recipes.set([]);
     }
   }

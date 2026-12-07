@@ -6,6 +6,8 @@ import { Recipe } from '../../../core/models/recipe.model';
 import { AuthService } from '../../../core/services/auth';
 import { Breadcrumb } from '../../../shared/components/breadcrumb/breadcrumb';
 import { DropdownMenu } from '../../../shared/components/dropdown-menu/dropdown-menu';
+import { ImageCropperComponent, ImageCroppedEvent } from 'ngx-image-cropper';
+import { NotificationService } from '../../../core/services/notification';
 
 type RecipeFormValue = {
   title: string;
@@ -25,14 +27,19 @@ type RecipeFormValue = {
 @Component({
   selector: 'app-recipe-form',
   standalone: true,
-  imports: [ReactiveFormsModule, Breadcrumb, DropdownMenu],
+  imports: [ReactiveFormsModule, Breadcrumb, DropdownMenu, ImageCropperComponent],
   templateUrl: './recipe-form.html',
   styleUrl: './recipe-form.scss',
 })
 export class RecipeForm {
   recipeForm;
   selectedImage?: File;
+  imageChangedEvent: Event | null = null;
+  isCroppingImage = signal(false);
+  pendingCroppedImage?: File;
+  pendingImagePreview = signal<string | null>(null);
   imagePreview = signal<string | null>(null);
+
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   isEditMode = signal(false);
@@ -41,6 +48,7 @@ export class RecipeForm {
   recipeId: string | null = null;
   existingImageUrl: string | undefined;
   isDeleting = signal(false);
+  private readonly notificationService = inject(NotificationService);
 
   constructor(private fb: FormBuilder) {
     this.recipeForm = this.fb.group({
@@ -109,8 +117,8 @@ export class RecipeForm {
       this.ingredients.push(
         this.fb.group({
           name: [ingredient.name, Validators.required],
-          amount: [ingredient.amount, Validators.required],
-          unit: [ingredient.unit, Validators.required],
+          amount: [ingredient.amount],
+          unit: [ingredient.unit],
         }),
       );
     });
@@ -148,8 +156,8 @@ export class RecipeForm {
     this.ingredients.push(
       this.fb.group({
         name: ['', Validators.required],
-        amount: ['', Validators.required],
-        unit: ['', Validators.required],
+        amount: [''],
+        unit: [''],
       }),
     );
   }
@@ -226,26 +234,59 @@ export class RecipeForm {
 
   onImageSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
 
-    if (!input.files || input.files.length === 0) {
-      return;
-    }
-
-    const file = input.files[0];
+    if (!file) return;
 
     if (!file.type.startsWith('image/')) {
+      this.errorMessage.set('Please select a valid image.');
       return;
     }
 
-    this.selectedImage = file;
+    console.log('Selected image:', file.name, file.type, file.size);
 
-    const reader = new FileReader();
+    this.errorMessage.set('');
+    this.pendingCroppedImage = undefined;
+    this.pendingImagePreview.set(null);
 
-    reader.onload = () => {
-      this.imagePreview.set(reader.result as string);
-    };
+    this.imageChangedEvent = event;
+    this.isCroppingImage.set(true);
+  }
 
-    reader.readAsDataURL(file);
+  onImageLoaded(): void {
+    console.log('Image loaded successfully in cropper');
+  }
+
+  onImageLoadFailed(): void {
+    console.error('Could not load image in cropper');
+    this.errorMessage.set('Could not load this image. Please try another one.');
+  }
+
+  onImageCropped(event: ImageCroppedEvent): void {
+    if (!event.blob) {
+      return;
+    }
+
+    this.pendingCroppedImage = new File([event.blob], 'recipe-image.jpg', { type: 'image/jpeg' });
+    this.pendingImagePreview.set(event.objectUrl ?? null);
+  }
+
+  useCroppedImage(): void {
+    if (!this.pendingCroppedImage || !this.pendingImagePreview()) {
+      return;
+    }
+
+    this.selectedImage = this.pendingCroppedImage;
+    this.imagePreview.set(this.pendingImagePreview());
+
+    this.cancelImageCrop();
+  }
+
+  cancelImageCrop(): void {
+    this.imageChangedEvent = null;
+    this.pendingCroppedImage = undefined;
+    this.pendingImagePreview.set(null);
+    this.isCroppingImage.set(false);
   }
 
   async deleteRecipe(id: string): Promise<void> {

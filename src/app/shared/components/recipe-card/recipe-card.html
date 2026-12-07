@@ -17,25 +17,5 @@
     <p class="recipe-card__description">
       {{ recipe.description }}
     </p>
-
-    <div class="recipe-card__meta">
-      <span>
-        <i class="fa-regular fa-clock"></i>
-        {{ recipe.cookingTime }} min
-      </span>
-
-      <span>
-        <i class="fa-solid fa-user-group"></i>
-        {{ recipe.servings }} portioner
-      </span>
-    </div>
-
-    <div class="recipe-card__tags">
-      @for (tag of recipe.tags; track tag) {
-        <span class="recipe-card__tag">
-          {{ tag }}
-        </span>
-      }
-    </div>
   </div>
 </article>

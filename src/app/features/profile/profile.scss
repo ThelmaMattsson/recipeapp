@@ -9,7 +9,9 @@
 .action-buttons {
   width: 100%;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  height: 30px;
+  align-items: center;
   position: relative;
   margin-bottom: var(--spacing-sm);
 }
@@ -54,8 +56,9 @@
 }
 
 .action-button {
-  justify-self: flex-end;
   margin-right: var(--spacing-sm);
+  position: absolute;
+  right: 0;
 }
 .profile-tabs {
   display: flex;
@@ -85,4 +88,20 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--spacing-sm);
+}
+
+.back-btn {
+  border: none;
+  background-color: transparent;
+  padding: 0;
+}
+
+.edit-title {
+  font-size: var(--font-size-lg);
+  margin: 0px;
+  align-self: center;
+  justify-self: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }

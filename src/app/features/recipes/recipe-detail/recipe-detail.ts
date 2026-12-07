@@ -41,19 +41,16 @@ export class RecipeDetail implements OnInit {
           this.recipeId.set(recipeId);
           this.recipe.set(undefined);
 
-          console.log('ID från URL:', recipeId);
-
           return recipeId ? this.recipeService.getRecipeById(recipeId) : of(undefined);
         }),
       )
       .subscribe({
         next: (recipe) => {
-          console.log('Hittat recept:', recipe);
           this.recipe.set(recipe);
           void this.checkIfSaved(recipe?.id);
         },
         error: (error) => {
-          console.error('Kunde inte hämta recept:', error);
+          console.error('Could not get recipe:', error);
         },
       });
   }

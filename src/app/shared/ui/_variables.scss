@@ -143,6 +143,15 @@
   color: var(--color-text-danger);
 }
 
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-danger:disabled,
+.button-remove:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .text-color-muted {
   color: var(--color-text-muted);
 }

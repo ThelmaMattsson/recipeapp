@@ -3,6 +3,7 @@
     <div class="recipe-container">
       <div class="action-buttons">
         <app-breadcrumb></app-breadcrumb>
+        <h1 class="recipe-title">{{ recipe.title }}</h1>
         @if (canManageRecipe()) {
           <app-dropdown-menu>
             <button
@@ -25,46 +26,67 @@
         }
       </div>
       <div class="recipe-detail__image-wrapper">
-        <img class="recipe-detail__image" [src]="recipe.imageUrl" [alt]="recipe.title" />
+        @if (recipe.imageUrl) {
+          <img class="recipe-detail__image" [src]="recipe.imageUrl" [alt]="recipe.title" />
+          <h3 class="recipe-title">{{ recipe.title }}</h3>
+        } @else {
+          <div class="placeholder-img"></div>
+          <h3 class="recipe-title">{{ recipe.title }}</h3>
+        }
       </div>
 
-      <h1 class="m-0">{{ recipe.title }}</h1>
+      <div class="recipe-details__info">
+        @if (recipe.description) {
+          <p class="description">{{ recipe.description }}</p>
+        }
+        <div class="recipe-details__metadata">
+          @if (recipe.cookingTime > 0) {
+            <span class="status-badge">
+              <i class="fa-regular fa-clock"></i>
+              {{ recipe.cookingTime }}
+            </span>
+          }
 
-      <div class="recipedetails__meta-data">
-        <span>
-          <i class="fa-regular fa-clock"></i>
-          {{ recipe.cookingTime }} min
-        </span>
+          @if (recipe.servings) {
+            <span class="status-badge">
+              <i class="fa-solid fa-user-group"></i>
+              {{ recipe.servings }}
+            </span>
+          }
+        </div>
 
-        <span>
-          <i class="fa-solid fa-user-group"></i>
-          {{ recipe.servings }} portioner
-        </span>
+        <div class="recipe-detail__tags">
+          @for (tag of recipe.tags; track tag) {
+            <span class="recipe-detail__tag">
+              {{ tag }}
+            </span>
+          }
+        </div>
       </div>
 
       <div class="recipedetails__h2">
         <h2 [class.h2-active]="showIngredients()" (click)="ingredientsClicked($event)">
-          Ingredienser
+          Ingredients
         </h2>
         <h2 [class.h2-active]="showInstructions()" (click)="instructionsClicked($event)">
-          Instruktioner
+          Instructions
         </h2>
       </div>
 
       @if (showIngredients() === true) {
-        <ul>
+        <ul class="ingredients">
           @for (ingredient of recipe.ingredients; track ingredient.name) {
-            <li>
+            <li class="ingredients">
+              {{ ingredient.name }}
               {{ ingredient.amount }}
               {{ ingredient.unit }}
-              {{ ingredient.name }}
             </li>
           }
         </ul>
       } @else if (showInstructions() === true) {
         <ol>
           @for (instruction of recipe.instructions; track $index) {
-            <li>
+            <li class="mb-2">
               {{ instruction }}
             </li>
           }

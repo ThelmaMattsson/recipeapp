@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth';
 import { Router } from '@angular/router';
+import { NotificationService } from '../../core/services/notification';
 
 @Component({
   selector: 'app-auth',
@@ -15,16 +16,14 @@ export class Auth {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
+  private readonly notificationService = inject(NotificationService);
+
   isRegisterMode = signal(false);
   email = signal('');
   password = signal('');
-  errorMessage = signal('');
-  successMessage = signal('');
   isLoading = signal(false);
 
   async submit(): Promise<void> {
-    this.errorMessage.set('');
-    this.successMessage.set('');
     this.isLoading.set(true);
 
     try {
@@ -32,11 +31,11 @@ export class Auth {
         const data = await this.authService.signUp(this.email(), this.password());
 
         if (!data.session) {
-          this.successMessage.set(
+          this.notificationService.showSuccess(
             'Kontot är skapat! Kontrollera din e-post för att bekräfta kontot.',
           );
         } else {
-          this.successMessage.set('Du är registrerad och inloggad!');
+          this.notificationService.showSuccess('Du är registrerad och inloggad!');
         }
       } else {
         await this.authService.signIn(this.email(), this.password());
@@ -44,7 +43,7 @@ export class Auth {
         await this.router.navigate(['/']);
       }
     } catch (error: unknown) {
-      this.errorMessage.set(
+      this.notificationService.showError(
         error instanceof Error ? error.message : 'Något gick fel. Försök igen.',
       );
     } finally {
@@ -54,7 +53,5 @@ export class Auth {
 
   toggleMode(): void {
     this.isRegisterMode.update((value) => !value);
-    this.errorMessage.set('');
-    this.successMessage.set('');
   }
 }
