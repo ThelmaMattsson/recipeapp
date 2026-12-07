@@ -21,21 +21,30 @@ export class Auth {
   isRegisterMode = signal(false);
   email = signal('');
   password = signal('');
+  username = signal('');
+  displayName = signal('');
   isLoading = signal(false);
 
   async submit(): Promise<void> {
+    if (this.isRegisterMode() && (!this.username().trim() || !this.displayName().trim())) {
+      this.notificationService.showError('Enter all fields.');
+      return;
+    }
     this.isLoading.set(true);
 
     try {
       if (this.isRegisterMode()) {
-        const data = await this.authService.signUp(this.email(), this.password());
+        const data = await this.authService.signUp(
+          this.email(),
+          this.password(),
+          this.username(),
+          this.displayName(),
+        );
 
         if (!data.session) {
-          this.notificationService.showSuccess(
-            'Kontot är skapat! Kontrollera din e-post för att bekräfta kontot.',
-          );
+          this.notificationService.showSuccess('Account created! Check your email to verify.');
         } else {
-          this.notificationService.showSuccess('Du är registrerad och inloggad!');
+          this.notificationService.showSuccess('You´re registered and logged in!');
         }
       } else {
         await this.authService.signIn(this.email(), this.password());
@@ -44,7 +53,7 @@ export class Auth {
       }
     } catch (error: unknown) {
       this.notificationService.showError(
-        error instanceof Error ? error.message : 'Något gick fel. Försök igen.',
+        error instanceof Error ? error.message : 'Something went wrong. Try again.',
       );
     } finally {
       this.isLoading.set(false);

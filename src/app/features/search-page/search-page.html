@@ -69,36 +69,44 @@
     }
 
     @if (activeFilter() === 'all' || activeFilter() === 'recipes') {
-      <app-recipe-grid [recipes]="recipes()" />
+      <app-recipe-grid class="mb-3" [recipes]="recipes()" />
     }
 
     @if (
       (activeFilter() === 'all' || activeFilter() === 'collections') &&
       filteredCollections().length > 0
     ) {
-      <section class="">
-        <h2 class="h4 mb-1">Collections</h2>
-
-        <div class="row g-2">
-          @for (collection of filteredCollections(); track collection.id) {
+      <section>
+        <div class="row g-2 mb-3">
+          @for (collection of collections(); track collection.id) {
             <div class="col-12 col-md-6 col-lg-4">
               <a
                 [routerLink]="['/collections', collection.id]"
-                class="text-decoration-none text-dark"
+                class="text-decoration-none text-reset"
               >
-                <div class="card h-100">
-                  <div class="card-body">
-                    <h3 class="h5 card-title">
+                <div class="card-content">
+                  <div class="title-container">
+                    <h2 class="collection-name">
                       {{ collection.name }}
-                    </h3>
+                    </h2>
 
                     @if (collection.description) {
-                      <p class="card-text">
+                      <p class="collection-description">
                         {{ collection.description }}
                       </p>
                     }
+                  </div>
 
-                    <span class="badge bg-light text-dark"> Public collection </span>
+                  <div class="badge-container">
+                    @if (collection.is_public) {
+                      <span class="status-badge"><i class="fa-solid fa-users"></i></span>
+                    } @else {
+                      <span class="status-badge"><i class="fa-solid fa-lock"></i></span>
+                    }
+                    <div class="recipe-count">
+                      <i class="fa-solid fa-utensils"></i>
+                      <p>{{ recipeCounts()[collection.id] ?? 0 }}</p>
+                    </div>
                   </div>
                 </div>
               </a>
@@ -117,28 +125,18 @@
     @if (
       (activeFilter() === 'all' || activeFilter() === 'users') && filteredProfiles().length > 0
     ) {
-      <section class="">
-        <h2 class="h4 mb-1">Users</h2>
-
-        <div class="row g-2">
-          @for (profile of filteredProfiles(); track profile.id) {
-            <div class="col-12 col-md-6 col-lg-4">
-              <a [routerLink]="['/profile', profile.id]" class="text-decoration-none text-dark">
-                <div class="card h-100">
-                  <div class="card-body">
-                    <h3 class="h5 card-title">
-                      {{ profile.display_name || profile.username || 'User' }}
-                    </h3>
-
-                    @if (profile.username) {
-                      <p class="text-muted mb-2">@{{ profile.username }}</p>
-                    }
-                  </div>
+      <section class="row g-2 mb-3">
+        @for (profile of filteredProfiles(); track profile.id) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <a [routerLink]="['/profile', profile.id]" class="text-decoration-none text-dark">
+              <div class="card-content">
+                <div class="title-container">
+                  <h3 class="username">@{{ profile.username || profile.display_name }}</h3>
                 </div>
-              </a>
-            </div>
-          }
-        </div>
+              </div>
+            </a>
+          </div>
+        }
       </section>
     } @else if (activeFilter() === 'users' && !searchTerm().trim()) {
       <p class="color-text-muted">Search for a user.</p>

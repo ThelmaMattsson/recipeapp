@@ -36,25 +36,37 @@
       </div>
 
       <div class="recipe-details__info">
-        @if (recipe.description) {
-          <p class="description">{{ recipe.description }}</p>
-        }
-        <div class="recipe-details__metadata">
-          @if (recipe.cookingTime > 0) {
-            <span class="status-badge">
-              <i class="fa-regular fa-clock"></i>
-              {{ recipe.cookingTime }}
-            </span>
-          }
+        <div class="description-container">
+          <div>
+            @if (creatorProfile(); as creator) {
+              <div class="recipe-creator">
+                <p>by</p>
+                <a [routerLink]="['/profile', creator.id]">
+                  @{{ creator.username || 'View profile' }}
+                </a>
+              </div>
+            }
+            @if (recipe.description) {
+              <p class="description">{{ recipe.description }}</p>
+            }
+          </div>
 
-          @if (recipe.servings) {
-            <span class="status-badge">
-              <i class="fa-solid fa-user-group"></i>
-              {{ recipe.servings }}
-            </span>
-          }
+          <div class="recipe-details__metadata">
+            @if (recipe.cookingTime > 0) {
+              <span class="status-badge">
+                <i class="fa-regular fa-clock"></i>
+                {{ recipe.cookingTime }}
+              </span>
+            }
+
+            @if (recipe.servings) {
+              <span class="status-badge">
+                <i class="fa-solid fa-user-group"></i>
+                {{ recipe.servings }}
+              </span>
+            }
+          </div>
         </div>
-
         <div class="recipe-detail__tags">
           @for (tag of recipe.tags; track tag) {
             <span class="recipe-detail__tag">
@@ -63,7 +75,7 @@
           }
         </div>
       </div>
-
+      <div></div>
       <div class="recipedetails__h2">
         <h2 [class.h2-active]="showIngredients()" (click)="ingredientsClicked($event)">
           Ingredients

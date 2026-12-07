@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed, inject } from '@angular/core';
+import { Component, OnInit, signal, computed, inject, Input } from '@angular/core';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { of, switchMap } from 'rxjs';
 import { AuthService } from '../../../core/services/auth';
@@ -8,6 +8,8 @@ import { SavedRecipesService } from '../../../core/services/saved-recipes';
 import { Breadcrumb } from '../../../shared/components/breadcrumb/breadcrumb';
 import { DropdownMenu } from '../../../shared/components/dropdown-menu/dropdown-menu';
 import { Spinner } from '../../../shared/components/spinner/spinner';
+import { Profile as UserProfile } from '../../../core/models/profile.model';
+import { ProfileService } from '../../../core/services/profile';
 @Component({
   selector: 'app-recipe-detail',
   standalone: true,
@@ -26,7 +28,8 @@ export class RecipeDetail implements OnInit {
   private savedRecipesService = inject(SavedRecipesService);
   isSaved = signal(false);
   isSaving = signal(false);
-
+  private profileService = inject(ProfileService);
+  creatorProfile = signal<UserProfile | null>(null);
   constructor(
     private route: ActivatedRoute,
     private recipeService: RecipeService,
@@ -48,11 +51,27 @@ export class RecipeDetail implements OnInit {
         next: (recipe) => {
           this.recipe.set(recipe);
           void this.checkIfSaved(recipe?.id);
+
+          if (recipe?.userId) {
+            void this.loadCreatorProfile(recipe.userId);
+          } else {
+            this.creatorProfile.set(null);
+          }
         },
         error: (error) => {
           console.error('Could not get recipe:', error);
         },
       });
+  }
+
+  async loadCreatorProfile(userId: string): Promise<void> {
+    try {
+      const profile = await this.profileService.getProfileById(userId);
+      this.creatorProfile.set(profile);
+    } catch (error) {
+      console.error('Could not load creator profile:', error);
+      this.creatorProfile.set(null);
+    }
   }
 
   instructionsClicked(event: MouseEvent): void {

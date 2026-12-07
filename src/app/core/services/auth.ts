@@ -32,12 +32,36 @@ export class AuthService {
     });
   }
 
-  async signUp(email: string, password: string) {
+  async signUp(email: string, password: string, username: string, displayName: string) {
+    const cleanUsername = username.trim();
+
+    // Kontrollera om användarnamnet redan finns
+    const { data: existingProfile, error: profileError } = await this.supabase
+      .from('profiles')
+      .select('id')
+      .eq('username', cleanUsername)
+      .maybeSingle();
+
+    if (profileError) {
+      throw profileError;
+    }
+
+    if (existingProfile) {
+      throw new Error('Username is already in use. Pick another one.');
+    }
+
+    // Skapa kontot om användarnamnet är ledigt
     const { data, error } = await this.withTimeout(
       this.supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: 'https://thelmamattsson.github.io/recipeapp/' },
+        options: {
+          emailRedirectTo: 'https://thelmamattsson.github.io/recipeapp/',
+          data: {
+            username: cleanUsername,
+            display_name: displayName.trim(),
+          },
+        },
       }),
     );
 

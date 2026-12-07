@@ -31,6 +31,7 @@ export class SearchPage implements OnInit {
   isLoading = signal(true);
   activeFilter = signal<'all' | 'recipes' | 'collections' | 'users'>('all');
   profiles = signal<Profile[]>([]);
+  recipeCounts = signal<Record<string, number>>({});
 
   async ngOnInit(): Promise<void> {
     this.searchSubject.pipe(debounceTime(300), distinctUntilChanged()).subscribe(() => {
@@ -86,6 +87,15 @@ export class SearchPage implements OnInit {
       const collections = await this.collectionService.searchPublicCollections('');
 
       this.collections.set(collections);
+
+      const counts = await Promise.all(
+        collections.map(async (collection) => ({
+          id: collection.id,
+          count: await this.collectionService.getRecipeCount(collection.id),
+        })),
+      );
+
+      this.recipeCounts.set(Object.fromEntries(counts.map((item) => [item.id, item.count])));
     } catch (error: unknown) {
       console.error('Could not load public collections: ', error);
     }

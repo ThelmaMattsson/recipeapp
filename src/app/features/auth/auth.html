@@ -8,7 +8,7 @@
 
         <form (ngSubmit)="submit()" #authForm="ngForm">
           <div class="form-group">
-            <label for="email" class="form-label">Email</label>
+            <label for="email">Email</label>
             <input
               id="email"
               type="email"
@@ -21,8 +21,8 @@
             />
           </div>
 
-          <div class="from-group">
-            <label for="password" class="form-label">Password</label>
+          <div class="form-group">
+            <label for="password">Password</label>
             <input
               id="password"
               type="password"
@@ -33,8 +33,45 @@
               minlength="6"
               [autocomplete]="isRegisterMode() ? 'new-password' : 'current-password'"
             />
-            <small class="text-muted"> Minimun 6 letters. </small>
+            <small class="help-text"> Minimun 6 letters. </small>
           </div>
+
+          @if (isRegisterMode()) {
+            <div class="form-group">
+              <label for="username">User name</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                [ngModel]="username()"
+                (ngModelChange)="username.set($event)"
+                minlength="3"
+                maxlength="30"
+                pattern="[A-Za-z0-9_]+"
+                #usernameInput="ngModel"
+                required
+              />
+              <small class="help-text">Minimum 3 letters.</small>
+              @if (usernameInput.invalid && usernameInput.touched) {
+                <small class="help-text-danger"
+                  >Only letters,numbers and underscore is allowed.</small
+                >
+              }
+            </div>
+            <div class="form-group">
+              <label for="displayName">Display name</label>
+              <input
+                id="displayName"
+                name="displayName"
+                type="text"
+                [ngModel]="displayName()"
+                (ngModelChange)="displayName.set($event)"
+                name="displayName"
+                maxlength="60"
+                required
+              />
+            </div>
+          }
 
           <button type="submit" class="button-primary" [disabled]="authForm.invalid || isLoading()">
             {{ isLoading() ? 'Wait...' : isRegisterMode() ? 'Create account' : 'Log in' }}

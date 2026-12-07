@@ -56,20 +56,33 @@
 }
 
 .recipe-details__info {
+  background-color: var(--color-primary-super-duper-light);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
   align-items: center;
+  width: 100%;
 }
 .recipe-details__metadata {
   display: flex;
   gap: var(--spacing-xs);
-  justify-content: center;
+  justify-content: start;
+  flex-direction: column;
+  align-items: flex-end;
 }
 .recipedetails__h2 {
   display: flex;
   gap: var(--spacing-md);
   cursor: pointer;
+}
+
+.description-container {
+  display: flex;
+  gap: var(--spacing-xs);
+  justify-content: space-between;
+  width: 100%;
 }
 
 .h2-active {
@@ -80,7 +93,8 @@
 .description {
   font-size: var(--font-size-sm);
   margin: 0;
-  text-align: center;
+  font-family: 'Instrumental Sans', sans-serif;
+  color: var(--color-primary-dark);
 }
 
 .recipe-detail__tags {
@@ -119,9 +133,28 @@
   filter: brightness(0.92);
 }
 
-// @media (min-width: 450px) {
-//   .recipe-detail__image-wrapper {
-//     max-height: 200px;
-//     max-width: 400px;
-//   }
-// }
+.recipe-creator {
+  display: flex;
+  gap: var(--spacing-xs);
+  text-decoration: none;
+  color: var(--color-text);
+  font-family: 'Instrumental Sans', sans-serif;
+  font-size: var(--font-size-xs);
+  p {
+    font-family: 'Instrumental Sans', sans-serif;
+    margin: 0;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--color-text);
+    font-family: 'Instrumental Sans', sans-serif;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+  }
+}
+
+.recipe-creator:hover {
+  color: var(--color-text-muted);
+}
