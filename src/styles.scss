@@ -26,6 +26,10 @@ body {
   font-family: 'Instrumental Sans-serif', sans-serif;
   font-size: var(--font-size-sm);
 
+  button {
+    color: var(--color-text);
+  }
+
   a {
     text-decoration: none;
     color: var(--color-text);
