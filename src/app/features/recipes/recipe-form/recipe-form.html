@@ -7,7 +7,7 @@
     <app-dropdown-menu>
       @if (recipeId) {
         <button
-          class="dropdown-item-button"
+          class="dropdown-item-button-danger"
           dropdown-item
           (click)="deleteRecipe(recipeId)"
           [disabled]="isDeleting()"
@@ -203,12 +203,6 @@
     </section>
 
     <!-- Actions -->
-
-    @if (errorMessage()) {
-      <div class="form-error" role="alert">
-        {{ errorMessage() }}
-      </div>
-    }
 
     <div class="recipe-form__actions">
       <button class="button-secondary" type="button" (click)="cancel()">Cancel</button>

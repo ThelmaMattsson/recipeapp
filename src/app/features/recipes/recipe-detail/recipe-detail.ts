@@ -10,6 +10,8 @@ import { DropdownMenu } from '../../../shared/components/dropdown-menu/dropdown-
 import { Spinner } from '../../../shared/components/spinner/spinner';
 import { Profile as UserProfile } from '../../../core/models/profile.model';
 import { ProfileService } from '../../../core/services/profile';
+import { Location } from '@angular/common';
+import { NotificationService } from '../../../core/services/notification';
 @Component({
   selector: 'app-recipe-detail',
   standalone: true,
@@ -23,13 +25,15 @@ export class RecipeDetail implements OnInit {
   showIngredients = signal<boolean>(true);
   showInstructions = signal<boolean>(false);
   isDeleting = signal(false);
-  errorMessage = signal('');
   private authService = inject(AuthService);
   private savedRecipesService = inject(SavedRecipesService);
   isSaved = signal(false);
   isSaving = signal(false);
   private profileService = inject(ProfileService);
   creatorProfile = signal<UserProfile | null>(null);
+  private location = inject(Location);
+  private readonly notificationService = inject(NotificationService);
+
   constructor(
     private route: ActivatedRoute,
     private recipeService: RecipeService,
@@ -101,16 +105,20 @@ export class RecipeDetail implements OnInit {
     }
 
     this.isDeleting.set(true);
-    this.errorMessage.set('');
 
     try {
       await this.recipeService.deleteRecipe(id);
 
-      await this.router.navigate(['/recipes']);
+      this.notificationService.showSuccess('Recipe deleted!');
+      if (window.history.length > 1) {
+        this.location.back();
+      } else {
+        await this.router.navigate(['/']);
+      }
     } catch (error: unknown) {
       console.error('Could not delete recipe: ', error);
 
-      this.errorMessage.set(
+      this.notificationService.showError(
         error instanceof Error ? error.message : 'Could not delete recipe, try again.',
       );
     } finally {
@@ -141,12 +149,12 @@ export class RecipeDetail implements OnInit {
     }
 
     if (!this.authService.isLoggedIn()) {
-      this.errorMessage.set('You need to be logged in to save recipe.');
+      this.notificationService.showError('You need to be logged in to save recipe.');
       return;
     }
 
     this.isSaving.set(true);
-    this.errorMessage.set('');
+    this.notificationService.showError('');
 
     try {
       if (this.isSaved()) {
@@ -158,7 +166,7 @@ export class RecipeDetail implements OnInit {
       }
     } catch (error) {
       console.error('Could not change saved recipe: ', error);
-      this.errorMessage.set('Could not save recipe. Try again.');
+      this.notificationService.showError('Could not save recipe. Try again.');
     } finally {
       this.isSaving.set(false);
     }

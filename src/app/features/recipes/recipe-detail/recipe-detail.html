@@ -15,7 +15,7 @@
               Edit recipe
             </button>
             <button
-              class="dropdown-item-button text-color-danger"
+              class="dropdown-item-button-danger"
               dropdown-item
               (click)="deleteRecipe(recipe.id)"
             >
@@ -103,10 +103,6 @@
             </li>
           }
         </ol>
-      }
-
-      @if (errorMessage()) {
-        <p class="form-error" role="alert">{{ errorMessage() }}</p>
       }
 
       @if (!canManageRecipe()) {

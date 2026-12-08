@@ -44,7 +44,6 @@ export class RecipeForm {
   private router = inject(Router);
   isEditMode = signal(false);
   isSaving = signal(false);
-  errorMessage = signal('');
   recipeId: string | null = null;
   existingImageUrl: string | undefined;
   isDeleting = signal(false);
@@ -181,7 +180,6 @@ export class RecipeForm {
     }
 
     this.isSaving.set(true);
-    this.errorMessage.set('');
 
     try {
       const formValue = this.recipeForm.getRawValue() as RecipeFormValue;
@@ -220,7 +218,7 @@ export class RecipeForm {
     } catch (error: unknown) {
       console.error('Could not save recipe: ', error);
 
-      this.errorMessage.set(
+      this.notificationService.showError(
         error instanceof Error ? error.message : 'Kunde inte spare receotet. Försök igen.',
       );
     } finally {
@@ -239,13 +237,13 @@ export class RecipeForm {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-      this.errorMessage.set('Please select a valid image.');
+      this.notificationService.showError('Please select a valid image.');
       return;
     }
 
     console.log('Selected image:', file.name, file.type, file.size);
 
-    this.errorMessage.set('');
+    this.notificationService.showError('');
     this.pendingCroppedImage = undefined;
     this.pendingImagePreview.set(null);
 
@@ -259,7 +257,7 @@ export class RecipeForm {
 
   onImageLoadFailed(): void {
     console.error('Could not load image in cropper');
-    this.errorMessage.set('Could not load this image. Please try another one.');
+    this.notificationService.showError('Could not load this image. Please try another one.');
   }
 
   onImageCropped(event: ImageCroppedEvent): void {
@@ -299,7 +297,6 @@ export class RecipeForm {
     }
 
     this.isDeleting.set(true);
-    this.errorMessage.set('');
 
     try {
       await this.recipeService.deleteRecipe(id);
@@ -308,7 +305,7 @@ export class RecipeForm {
     } catch (error: unknown) {
       console.error('Could not delete recipe: ', error);
 
-      this.errorMessage.set(
+      this.notificationService.showError(
         error instanceof Error ? error.message : 'Could not delete recipe, try again.',
       );
     } finally {

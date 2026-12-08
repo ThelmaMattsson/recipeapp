@@ -25,14 +25,37 @@ body {
   text-decoration: none;
   font-family: 'Instrumental Sans-serif', sans-serif;
   font-size: var(--font-size-sm);
-
-  button {
-    color: var(--color-text);
-  }
+  color: var(--color-text);
 
   a {
     text-decoration: none;
     color: var(--color-text);
+  }
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+}
+
+.dropdown-item-button-danger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  text-wrap: nowrap;
+  padding: 0px;
+  text-decoration: none;
+  font-family: 'Instrumental Sans-serif', sans-serif;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-danger);
+
+  a {
+    text-decoration: none;
+    color: var(--color-text-danger);
   }
 
   &:hover {
