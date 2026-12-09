@@ -6,6 +6,7 @@ import { AuthService } from '../../../core/services/auth';
 import { Profile } from '../../../core/models/profile.model';
 import { Spinner } from '../../../shared/components/spinner/spinner';
 import { Breadcrumb } from '../../../shared/components/breadcrumb/breadcrumb';
+import { NotificationService } from '../../../core/services/notification';
 
 @Component({
   selector: 'app-followers',
@@ -18,13 +19,13 @@ export class Followers implements OnInit {
   private readonly profileService = inject(ProfileService);
   private readonly followService = inject(FollowService);
   readonly authService = inject(AuthService);
+  private readonly notificationService = inject(NotificationService);
 
   profile = signal<Profile | null>(null);
   users = signal<Pick<Profile, 'id' | 'username' | 'display_name'>[]>([]);
   type = signal<'followers' | 'following'>('followers');
 
   isLoading = signal(true);
-  errorMessage = signal('');
   isRemoving = signal(false);
 
   async ngOnInit(): Promise<void> {
@@ -33,7 +34,7 @@ export class Followers implements OnInit {
       const type = params.get('type');
 
       if (!userId || (type !== 'followers' && type !== 'following')) {
-        this.errorMessage.set('Could not find this page.');
+        this.notificationService.showError('Could not find this page.');
         this.isLoading.set(false);
         return;
       }
@@ -45,14 +46,13 @@ export class Followers implements OnInit {
 
   private async loadUsers(userId: string, type: 'followers' | 'following'): Promise<void> {
     this.isLoading.set(true);
-    this.errorMessage.set('');
     this.users.set([]);
 
     try {
       const profile = await this.profileService.getProfileById(userId);
 
       if (!profile) {
-        this.errorMessage.set('User not found.');
+        this.notificationService.showError('User not found.');
         return;
       }
 
@@ -69,7 +69,7 @@ export class Followers implements OnInit {
       }
     } catch (error) {
       console.error('Could not load followers:', error);
-      this.errorMessage.set('Could not load users. Try again.');
+      this.notificationService.showError('Could not load users. Try again.');
     } finally {
       this.isLoading.set(false);
     }

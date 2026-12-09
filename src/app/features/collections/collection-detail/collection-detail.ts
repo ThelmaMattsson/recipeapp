@@ -10,6 +10,7 @@ import { Spinner } from '../../../shared/components/spinner/spinner';
 import { DropdownMenu } from '../../../shared/components/dropdown-menu/dropdown-menu';
 import { Breadcrumb } from '../../../shared/components/breadcrumb/breadcrumb';
 import { RecipeGrid } from '../../../shared/components/recipe-grid/recipe-grid';
+import { NotificationService } from '../../../core/services/notification';
 @Component({
   selector: 'app-collection-detail',
   imports: [RouterLink, FormsModule, Spinner, RecipeGrid, DropdownMenu, Breadcrumb],
@@ -23,6 +24,7 @@ export class CollectionDetail implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly savedRecipesService = inject(SavedRecipesService);
   private readonly router = inject(Router);
+  private readonly notificationService = inject(NotificationService);
 
   collection = signal<Collection | null>(null);
   recipes = signal<Recipe[]>([]);
@@ -44,15 +46,13 @@ export class CollectionDetail implements OnInit {
   editDescription = '';
   editIsPublic = false;
 
-  errorMessage = signal('');
-  successMessage = signal('');
   showAddRecipes = signal(false);
 
   async ngOnInit(): Promise<void> {
     const id = this.route.snapshot.paramMap.get('id');
 
     if (!id) {
-      this.errorMessage.set('Collection not found.');
+      this.notificationService.showError('Collection not found.');
       this.isLoading.set(false);
       return;
     }
@@ -65,7 +65,7 @@ export class CollectionDetail implements OnInit {
       await this.loadCollectionRecipes(id);
     } catch (error: unknown) {
       console.error('Could not load collection: ', error);
-      this.errorMessage.set('Could not load collection. Try again.');
+      this.notificationService.showError('Could not load collection. Try again.');
     } finally {
       this.isLoading.set(false);
     }
@@ -87,7 +87,7 @@ export class CollectionDetail implements OnInit {
         },
         error: (error: unknown) => {
           console.error('Could not load collection recipes: ', error);
-          this.errorMessage.set('Could not load collection recipes.');
+          this.notificationService.showError('Could not load collection recipes.');
           resolve();
         },
       });
@@ -99,13 +99,12 @@ export class CollectionDetail implements OnInit {
     this.showAddRecipes.set(true);
     this.activeTab.set('my');
     this.isLoadingRecipes.set(true);
-    this.errorMessage.set('');
 
     try {
       const user = await this.authService.getUser();
 
       if (!user) {
-        this.errorMessage.set('You must be logged in.');
+        this.notificationService.showError('You must be logged in.');
         return;
       }
 
@@ -126,20 +125,19 @@ export class CollectionDetail implements OnInit {
         },
         error: (error: unknown) => {
           console.error('Could not load available recipes: ', error);
-          this.errorMessage.set('Could not load available recipes.');
+          this.notificationService.showError('Could not load available recipes.');
           this.isLoadingRecipes.set(false);
         },
       });
     } catch (error: unknown) {
       console.error('Could not prepare recipes: ', error);
-      this.errorMessage.set('Could not load recipes. Try again.');
+      this.notificationService.showError('Could not load recipes. Try again.');
       this.isLoadingRecipes.set(false);
     }
   }
 
   closeAddRecipes(): void {
     this.showAddRecipes.set(false);
-    this.errorMessage.set('');
   }
 
   canEdit = computed(() => {
@@ -165,8 +163,6 @@ export class CollectionDetail implements OnInit {
     }
 
     this.isAddingRecipe.set(true);
-    this.errorMessage.set('');
-    this.successMessage.set('');
 
     try {
       await this.collectionsService.addRecipeToCollection(collectionId, recipeId);
@@ -176,10 +172,10 @@ export class CollectionDetail implements OnInit {
         this.recipes.update((recipes) => [...recipes, recipe]);
       }
 
-      this.successMessage.set('Recipe added to collection.');
+      this.notificationService.showSuccess('Recipe added to collection.');
     } catch (error: unknown) {
       console.error('COuld not add recipe: ', error);
-      this.errorMessage.set('Could not add recipe. Try again.');
+      this.notificationService.showError('Could not add recipe. Try again.');
     } finally {
       this.isAddingRecipe.set(false);
     }
@@ -192,18 +188,15 @@ export class CollectionDetail implements OnInit {
       return;
     }
 
-    this.errorMessage.set('');
-    this.successMessage.set('');
-
     try {
       await this.collectionsService.removeRecipeFromCollection(collectionId, recipeId);
 
       this.recipes.update((recipes) => recipes.filter((recipe) => recipe.id !== recipeId));
 
-      this.successMessage.set('Recipe removed from collection.');
+      this.notificationService.showSuccess('Recipe removed from collection.');
     } catch (error: unknown) {
       console.error('Could not remove recipe: ', error);
-      this.errorMessage.set('Could not remove recipe. Try again.');
+      this.notificationService.showError('Could not remove recipe. Try again.');
     }
   }
 
@@ -218,15 +211,12 @@ export class CollectionDetail implements OnInit {
     this.editDescription = collection.description ?? '';
     this.editIsPublic = collection.is_public;
 
-    this.errorMessage.set('');
-    this.successMessage.set('');
     this.showAddRecipes.set(false);
     this.isEditing.set(true);
   }
 
   cancelEditing(): void {
     this.isEditing.set(false);
-    this.errorMessage.set('');
   }
 
   async saveCollection(): Promise<void> {
@@ -237,13 +227,11 @@ export class CollectionDetail implements OnInit {
     }
 
     if (!this.editName.trim()) {
-      this.errorMessage.set('Collection name is required.');
+      this.notificationService.showError('Collection name is required.');
       return;
     }
 
     this.isSaving.set(true);
-    this.errorMessage.set('');
-    this.successMessage.set('');
 
     try {
       await this.collectionsService.updateCollection(
@@ -262,10 +250,10 @@ export class CollectionDetail implements OnInit {
       });
 
       this.isEditing.set(false);
-      this.successMessage.set('Collection updated.');
+      this.notificationService.showSuccess('Collection updated.');
     } catch (error: unknown) {
       console.error('Could not update collection: ', error);
-      this.errorMessage.set('Could not update collection. Try again.');
+      this.notificationService.showError('Could not update collection. Try again.');
     } finally {
       this.isSaving.set(false);
     }
@@ -287,7 +275,6 @@ export class CollectionDetail implements OnInit {
     }
 
     this.isDeleting.set(true);
-    this.errorMessage.set('');
 
     try {
       await this.collectionsService.deleteCollection(collection.id);
@@ -295,7 +282,7 @@ export class CollectionDetail implements OnInit {
       await this.router.navigate(['/collections']);
     } catch (error: unknown) {
       console.error('Could not delete collection: ', error);
-      this.errorMessage.set('Could not delete collection. Try again.');
+      this.notificationService.showError('Could not delete collection. Try again.');
     } finally {
       this.isDeleting.set(false);
     }

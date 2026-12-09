@@ -5,6 +5,7 @@ import { AuthService } from '../../../core/services/auth';
 import { Recipe } from '../../../core/models/recipe.model';
 import { Spinner } from '../../../shared/components/spinner/spinner';
 import { RecipeGrid } from '../../../shared/components/recipe-grid/recipe-grid';
+import { NotificationService } from '../../../core/services/notification';
 
 @Component({
   selector: 'app-my-recipes',
@@ -15,10 +16,10 @@ import { RecipeGrid } from '../../../shared/components/recipe-grid/recipe-grid';
 export class MyRecipes implements OnInit {
   private readonly recipeService = inject(RecipeService);
   private readonly authService = inject(AuthService);
+  private readonly notificationService = inject(NotificationService);
 
   myRecipes = signal<Recipe[]>([]);
   isLoading = signal(true);
-  errorMessage = signal('');
 
   async ngOnInit(): Promise<void> {
     try {
@@ -36,13 +37,13 @@ export class MyRecipes implements OnInit {
         },
         error: (error: unknown) => {
           console.error('Could not get my recipes:', error);
-          this.errorMessage.set('Could not load your recipes. Try again.');
+          this.notificationService.showError('Could not load your recipes. Try again.');
           this.isLoading.set(false);
         },
       });
     } catch (error: unknown) {
       console.error('Could not get my recipes: ', error);
-      this.errorMessage.set('Could not load your recipes. Try again.');
+      this.notificationService.showError('Could not load your recipes. Try again.');
       this.isLoading.set(false);
     }
   }

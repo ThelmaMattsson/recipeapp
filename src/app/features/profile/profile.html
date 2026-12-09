@@ -76,18 +76,6 @@
           } @else {
             <app-saved-recipes />
           }
-
-          @if (successMessage()) {
-            <div class="alert alert-success mt-3 mb-0">
-              {{ successMessage() }}
-            </div>
-          }
-
-          @if (errorMessage()) {
-            <div class="alert alert-danger mt-3 mb-0">
-              {{ errorMessage() }}
-            </div>
-          }
         </div>
       } @else {
         <div class="action-buttons">

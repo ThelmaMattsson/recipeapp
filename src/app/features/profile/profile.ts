@@ -9,6 +9,7 @@ import { SavedRecipes } from './saved-recipes/saved-recipes';
 import { DropdownMenu } from '../../shared/components/dropdown-menu/dropdown-menu';
 import { Spinner } from '../../shared/components/spinner/spinner';
 import { FollowService } from '../../core/services/follow-service';
+import { NotificationService } from '../../core/services/notification';
 
 @Component({
   selector: 'app-profile',
@@ -22,13 +23,12 @@ export class Profile implements OnInit {
   private readonly router = inject(Router);
   private readonly profileService = inject(ProfileService);
   private readonly followService = inject(FollowService);
+  private readonly notificationService = inject(NotificationService);
 
   profile = signal<UserProfile | null>(null);
   isEditing = signal(false);
   isLoading = signal(true);
   isSaving = signal(false);
-  errorMessage = signal('');
-  successMessage = signal('');
   activeTab = signal<'my' | 'saved'>('my');
   followerCount = signal(0);
   followingCount = signal(0);
@@ -57,7 +57,7 @@ export class Profile implements OnInit {
       }
     } catch (error: unknown) {
       console.error('Could not get profile: ', error);
-      this.errorMessage.set('Could not get profile. Try again');
+      this.notificationService.showError('Could not get profile. Try again');
     } finally {
       this.isLoading.set(false);
     }
@@ -70,14 +70,11 @@ export class Profile implements OnInit {
     this.displayName = profile?.display_name ?? '';
     this.bio = profile?.bio ?? '';
 
-    this.errorMessage.set('');
-    this.successMessage.set('');
     this.isEditing.set(true);
   }
 
   cancelEditing(): void {
     this.isEditing.set(false);
-    this.errorMessage.set('');
   }
 
   async saveProfile(): Promise<void> {
@@ -86,8 +83,6 @@ export class Profile implements OnInit {
     }
 
     this.isSaving.set(true);
-    this.errorMessage.set('');
-    this.successMessage.set('');
 
     try {
       await this.profileService.updateMyProfile({
@@ -100,11 +95,11 @@ export class Profile implements OnInit {
       const updatedProfile = await this.profileService.getMyProfile();
       this.profile.set(updatedProfile);
       this.isEditing.set(false);
-      this.successMessage.set('Profile has been updated!');
+      this.notificationService.showSuccess('Profile has been updated!');
     } catch (error: unknown) {
       console.error('Could not update profile: ', error);
 
-      this.errorMessage.set(
+      this.notificationService.showError(
         error instanceof Error && error.message.includes('duplicate key')
           ? 'User name is already used.'
           : 'Could not save profile. Verify inputs and try again.',
@@ -120,7 +115,7 @@ export class Profile implements OnInit {
       await this.router.navigate(['/auth']);
     } catch (error: unknown) {
       console.error('Could not log out:', error);
-      this.errorMessage.set('Could not log out. Try again,');
+      this.notificationService.showError('Could not log out. Try again,');
     }
   }
 }

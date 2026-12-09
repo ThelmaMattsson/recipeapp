@@ -6,6 +6,7 @@ import { SavedRecipesService } from '../../../core/services/saved-recipes';
 import { Recipe } from '../../../core/models/recipe.model';
 import { Spinner } from '../../../shared/components/spinner/spinner';
 import { RecipeGrid } from '../../../shared/components/recipe-grid/recipe-grid';
+import { NotificationService } from '../../../core/services/notification';
 
 @Component({
   selector: 'app-saved-recipes',
@@ -16,32 +17,10 @@ import { RecipeGrid } from '../../../shared/components/recipe-grid/recipe-grid';
 export class SavedRecipes implements OnInit {
   private readonly recipeService = inject(RecipeService);
   private readonly savedRecipesService = inject(SavedRecipesService);
+  private readonly notificationService = inject(NotificationService);
 
   savedRecipes = signal<Recipe[]>([]);
   isLoading = signal(true);
-  errorMessage = signal('');
-
-  // async ngOnInit(): Promise<void> {
-  //   try {
-  //     const savedIds = await this.savedRecipesService.getSavedRecipeIds();
-
-  //     this.recipeService.getRecipes().subscribe({
-  //       next: (recipes) => {
-  //         this.savedRecipes.set(recipes.filter((recipe) => savedIds.includes(recipe.id)));
-  //         this.isLoading.set(false);
-  //       },
-  //       error: (error) => {
-  //         console.error(error);
-  //         this.errorMessage.set('Could not load saved recipes.');
-  //         this.isLoading.set(false);
-  //       },
-  //     });
-  //   } catch (error) {
-  //     console.error(error);
-  //     this.errorMessage.set('Could not load saved recipes.');
-  //     this.isLoading.set(false);
-  //   }
-  // }
 
   async ngOnInit(): Promise<void> {
     try {
@@ -68,13 +47,13 @@ export class SavedRecipes implements OnInit {
         },
         error: (error) => {
           console.error('Could not load recipes:', error);
-          this.errorMessage.set('Could not load saved recipes.');
+          this.notificationService.showError('Could not load saved recipes.');
           this.isLoading.set(false);
         },
       });
     } catch (error) {
       console.error('Could not load saved recipe IDs:', error);
-      this.errorMessage.set('Could not load saved recipes.');
+      this.notificationService.showError('Could not load saved recipes.');
       this.isLoading.set(false);
     }
   }

@@ -3,13 +3,7 @@
     <app-spinner />
   }
 
-  @if (errorMessage()) {
-    <div class="alert alert-danger">
-      {{ errorMessage() }}
-    </div>
-  }
-
-  @if (!isLoading() && !errorMessage() && profile()) {
+  @if (!isLoading() && profile()) {
     <div>
       <div class="action-buttons">
         <app-breadcrumb></app-breadcrumb>

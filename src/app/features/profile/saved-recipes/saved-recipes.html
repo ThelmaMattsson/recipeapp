@@ -1,8 +1,6 @@
 <div>
   @if (isLoading()) {
     <app-spinner />
-  } @else if (errorMessage()) {
-    <div class="alert alert-danger">{{ errorMessage() }}</div>
   } @else if (savedRecipes().length === 0) {
     <div class="text-center py-4">
       <i class="fa-regular fa-bookmark fa-2x text-muted mb-3"></i>
