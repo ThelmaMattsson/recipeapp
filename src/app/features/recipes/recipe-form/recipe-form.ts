@@ -243,7 +243,6 @@ export class RecipeForm {
 
     console.log('Selected image:', file.name, file.type, file.size);
 
-    this.notificationService.showError('');
     this.pendingCroppedImage = undefined;
     this.pendingImagePreview.set(null);
 

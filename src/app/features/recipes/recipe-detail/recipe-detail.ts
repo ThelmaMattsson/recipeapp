@@ -154,7 +154,6 @@ export class RecipeDetail implements OnInit {
     }
 
     this.isSaving.set(true);
-    this.notificationService.showError('');
 
     try {
       if (this.isSaved()) {
