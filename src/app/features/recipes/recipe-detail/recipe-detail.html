@@ -3,7 +3,6 @@
     <div class="recipe-container">
       <div class="action-buttons">
         <app-breadcrumb></app-breadcrumb>
-        <h1 class="recipe-title">{{ recipe.title }}</h1>
         @if (canManageRecipe()) {
           <app-dropdown-menu>
             <button
@@ -114,7 +113,7 @@
           [disabled]="isSaving()"
           (click)="toggleSaved()"
         >
-          <i class="fa-heart me-2" [class.fa-solid]="isSaved()" [class.fa-regular]="!isSaved()"></i>
+          <i class="fa-heart" [class.fa-solid]="isSaved()" [class.fa-regular]="!isSaved()"></i>
           {{ isSaving() ? 'Saving...' : isSaved() ? 'Saved' : 'Save recipe' }}
         </button>
       }
