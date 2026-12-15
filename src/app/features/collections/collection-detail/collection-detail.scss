@@ -16,6 +16,30 @@
   justify-content: center;
 }
 
+.recipe-creator {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+
+  p {
+    margin: 0;
+    font-family: 'Instrumental Sans', sans-serif;
+  }
+
+  a {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+    font-family: 'Instrumental Sans', sans-serif;
+  }
+
+  a:hover {
+    color: var(--color-text-muted);
+  }
+}
+
 .profile-tabs {
   display: flex;
   width: 100%;

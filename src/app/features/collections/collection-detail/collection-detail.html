@@ -57,6 +57,12 @@
           </p>
         }
       </div>
+      @if (creatorProfile(); as creator) {
+        <div class="recipe-creator">
+          <p>by</p>
+          <a [routerLink]="['/profile', creator.id]"> @{{ creator.username || 'View profile' }} </a>
+        </div>
+      }
 
       <hr />
 

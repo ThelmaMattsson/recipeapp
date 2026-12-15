@@ -11,6 +11,8 @@ import { DropdownMenu } from '../../../shared/components/dropdown-menu/dropdown-
 import { Breadcrumb } from '../../../shared/components/breadcrumb/breadcrumb';
 import { RecipeGrid } from '../../../shared/components/recipe-grid/recipe-grid';
 import { NotificationService } from '../../../core/services/notification';
+import { ProfileService } from '../../../core/services/profile';
+import { Profile as UserProfile } from '../../../core/models/profile.model';
 @Component({
   selector: 'app-collection-detail',
   imports: [RouterLink, FormsModule, Spinner, RecipeGrid, DropdownMenu, Breadcrumb],
@@ -25,6 +27,8 @@ export class CollectionDetail implements OnInit {
   private readonly savedRecipesService = inject(SavedRecipesService);
   private readonly router = inject(Router);
   private readonly notificationService = inject(NotificationService);
+  private readonly profileService = inject(ProfileService);
+  readonly creatorProfile = signal<UserProfile | null>(null);
 
   collection = signal<Collection | null>(null);
   recipes = signal<Recipe[]>([]);
@@ -62,12 +66,29 @@ export class CollectionDetail implements OnInit {
 
       this.collection.set(collection);
 
-      await this.loadCollectionRecipes(id);
+      if (collection?.user_id) {
+        await Promise.all([
+          this.loadCreatorProfile(collection.user_id),
+          this.loadCollectionRecipes(id),
+        ]);
+      } else {
+        await this.loadCollectionRecipes(id);
+      }
     } catch (error: unknown) {
       console.error('Could not load collection: ', error);
       this.notificationService.showError('Could not load collection. Try again.');
     } finally {
       this.isLoading.set(false);
+    }
+  }
+
+  private async loadCreatorProfile(userId: string): Promise<void> {
+    try {
+      const profile = await this.profileService.getProfileById(userId);
+      this.creatorProfile.set(profile);
+    } catch (error: unknown) {
+      console.error('Could not load collection creator profile:', error);
+      this.notificationService.showError('Could not load collection creator profile.');
     }
   }
 
